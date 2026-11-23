@@ -16,10 +16,8 @@ env/
 !.env.example
 
 # Datasets and generated data (keep the university dataset outside Git)
-data/
-datasets/
-**/data/
-**/datasets/
+/data/
+/datasets/
 *.bin
 *.pcd
 *.bag
@@ -47,3 +45,19 @@ Thumbs.db
 build/
 dist/
 *.egg-info/
+
+# Python temporary files
+__pycache__/
+*.py[cod]
+
+# Model checkpoints and training outputs
+*.pth
+*.pt
+*.ckpt
+*.log
+outputs/
+checkpoints/
+
+# Datasets
+/data/
+/datasets/
