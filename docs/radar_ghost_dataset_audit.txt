@@ -1,0 +1,914 @@
+===========================================================================
+RADAR GHOST DATASET - FULL DATASET AUDIT
+===========================================================================
+
+
+===========================================================================
+SPLIT: TRAIN
+HDF5 files: 75
+===========================================================================
+
+File: scenario-01_sequence-01_cycl_train.h5
+  Radar records: 121223
+  Frames: 237
+  Frame ID range: 0 to 236
+  Points/frame: min=244, median=511.0, max=581
+  Unique non-zero instance IDs (within this file): 29
+
+File: scenario-01_sequence-02_cycl_train.h5
+  Radar records: 113332
+  Frames: 224
+  Frame ID range: 0 to 223
+  Points/frame: min=469, median=505.0, max=572
+  Unique non-zero instance IDs (within this file): 41
+
+File: scenario-01_sequence-03_ped_train.h5
+  Radar records: 198947
+  Frames: 396
+  Frame ID range: 0 to 395
+  Points/frame: min=454, median=501.0, max=561
+  Unique non-zero instance IDs (within this file): 48
+
+File: scenario-01_sequence-04_ped_train.h5
+  Radar records: 183123
+  Frames: 366
+  Frame ID range: 0 to 365
+  Points/frame: min=467, median=500.0, max=553
+  Unique non-zero instance IDs (within this file): 41
+
+File: scenario-01_sequence-05_ped_train.h5
+  Radar records: 206666
+  Frames: 417
+  Frame ID range: 0 to 416
+  Points/frame: min=453, median=496.0, max=539
+  Unique non-zero instance IDs (within this file): 45
+
+File: scenario-02_sequence-01_cycl_train.h5
+  Radar records: 250342
+  Frames: 433
+  Frame ID range: 0 to 432
+  Points/frame: min=255, median=583.0, max=639
+  Unique non-zero instance IDs (within this file): 67
+
+File: scenario-02_sequence-02_cycl_train.h5
+  Radar records: 279028
+  Frames: 487
+  Frame ID range: 0 to 486
+  Points/frame: min=491, median=574.0, max=645
+  Unique non-zero instance IDs (within this file): 62
+
+File: scenario-02_sequence-04_ped_train.h5
+  Radar records: 398543
+  Frames: 699
+  Frame ID range: 0 to 698
+  Points/frame: min=524, median=570.0, max=625
+  Unique non-zero instance IDs (within this file): 78
+
+File: scenario-02_sequence-05_ped_train.h5
+  Radar records: 380461
+  Frames: 676
+  Frame ID range: 0 to 675
+  Points/frame: min=513, median=562.0, max=624
+  Unique non-zero instance IDs (within this file): 68
+
+File: scenario-02_sequence-06_ped_train.h5
+  Radar records: 404107
+  Frames: 716
+  Frame ID range: 0 to 715
+  Points/frame: min=530, median=563.0, max=623
+  Unique non-zero instance IDs (within this file): 79
+
+File: scenario-02_sequence-07_ped_train.h5
+  Radar records: 394932
+  Frames: 706
+  Frame ID range: 0 to 705
+  Points/frame: min=522, median=558.0, max=609
+  Unique non-zero instance IDs (within this file): 78
+
+File: scenario-03_sequence-01_cycl_train.h5
+  Radar records: 469132
+  Frames: 604
+  Frame ID range: 0 to 603
+  Points/frame: min=713, median=776.0, max=826
+  Unique non-zero instance IDs (within this file): 38
+
+File: scenario-03_sequence-02_cycl_train.h5
+  Radar records: 283740
+  Frames: 365
+  Frame ID range: 0 to 364
+  Points/frame: min=722, median=777.0, max=831
+  Unique non-zero instance IDs (within this file): 32
+
+File: scenario-03_sequence-03_cycl_train.h5
+  Radar records: 264780
+  Frames: 340
+  Frame ID range: 0 to 339
+  Points/frame: min=486, median=780.0, max=823
+  Unique non-zero instance IDs (within this file): 30
+
+File: scenario-03_sequence-04_ped_train.h5
+  Radar records: 461823
+  Frames: 585
+  Frame ID range: 0 to 584
+  Points/frame: min=464, median=790.0, max=834
+  Unique non-zero instance IDs (within this file): 63
+
+File: scenario-03_sequence-06_ped_train.h5
+  Radar records: 453514
+  Frames: 573
+  Frame ID range: 0 to 572
+  Points/frame: min=746, median=791.0, max=847
+  Unique non-zero instance IDs (within this file): 63
+
+File: scenario-03_sequence-07_ped_train.h5
+  Radar records: 522156
+  Frames: 662
+  Frame ID range: 0 to 661
+  Points/frame: min=326, median=788.0, max=838
+  Unique non-zero instance IDs (within this file): 78
+
+File: scenario-04_sequence-01_cycl_train.h5
+  Radar records: 249804
+  Frames: 394
+  Frame ID range: 0 to 393
+  Points/frame: min=590, median=631.0, max=706
+  Unique non-zero instance IDs (within this file): 66
+
+File: scenario-04_sequence-02_cycl_train.h5
+  Radar records: 233212
+  Frames: 373
+  Frame ID range: 0 to 372
+  Points/frame: min=314, median=624.0, max=686
+  Unique non-zero instance IDs (within this file): 47
+
+File: scenario-04_sequence-03_cycl_train.h5
+  Radar records: 235946
+  Frames: 379
+  Frame ID range: 0 to 378
+  Points/frame: min=572, median=619.0, max=694
+  Unique non-zero instance IDs (within this file): 70
+
+File: scenario-04_sequence-05_ped_train.h5
+  Radar records: 265038
+  Frames: 400
+  Frame ID range: 0 to 399
+  Points/frame: min=605, median=659.0, max=727
+  Unique non-zero instance IDs (within this file): 78
+
+File: scenario-04_sequence-06_ped_train.h5
+  Radar records: 233824
+  Frames: 358
+  Frame ID range: 0 to 357
+  Points/frame: min=601, median=652.5, max=710
+  Unique non-zero instance IDs (within this file): 60
+
+File: scenario-05_sequence-01_cycl_train.h5
+  Radar records: 375776
+  Frames: 319
+  Frame ID range: 0 to 318
+  Points/frame: min=632, median=1180.0, max=1281
+  Unique non-zero instance IDs (within this file): 105
+
+File: scenario-05_sequence-02_cycl_train.h5
+  Radar records: 363520
+  Frames: 313
+  Frame ID range: 0 to 312
+  Points/frame: min=1014, median=1164.0, max=1251
+  Unique non-zero instance IDs (within this file): 133
+
+File: scenario-05_sequence-03_ped_train.h5
+  Radar records: 590862
+  Frames: 511
+  Frame ID range: 0 to 510
+  Points/frame: min=603, median=1157.0, max=1254
+  Unique non-zero instance IDs (within this file): 128
+
+File: scenario-05_sequence-04_ped_train.h5
+  Radar records: 577886
+  Frames: 496
+  Frame ID range: 0 to 495
+  Points/frame: min=572, median=1168.0, max=1260
+  Unique non-zero instance IDs (within this file): 142
+
+File: scenario-05_sequence-05_ped_train.h5
+  Radar records: 538831
+  Frames: 456
+  Frame ID range: 0 to 455
+  Points/frame: min=1051, median=1183.0, max=1253
+  Unique non-zero instance IDs (within this file): 127
+
+File: scenario-05_sequence-07_cycl_train.h5
+  Radar records: 410455
+  Frames: 351
+  Frame ID range: 0 to 350
+  Points/frame: min=1063, median=1171.0, max=1227
+  Unique non-zero instance IDs (within this file): 139
+
+File: scenario-05_sequence-08_cycl_train.h5
+  Radar records: 395819
+  Frames: 338
+  Frame ID range: 0 to 337
+  Points/frame: min=565, median=1175.0, max=1260
+  Unique non-zero instance IDs (within this file): 123
+
+File: scenario-06_sequence-01_cycl_train.h5
+  Radar records: 443870
+  Frames: 439
+  Frame ID range: 0 to 438
+  Points/frame: min=934, median=1012.0, max=1254
+  Unique non-zero instance IDs (within this file): 156
+
+File: scenario-06_sequence-06_ped_train.h5
+  Radar records: 676362
+  Frames: 679
+  Frame ID range: 0 to 678
+  Points/frame: min=936, median=996.0, max=1069
+  Unique non-zero instance IDs (within this file): 281
+
+File: scenario-07_sequence-01_cycl_train.h5
+  Radar records: 373240
+  Frames: 363
+  Frame ID range: 0 to 362
+  Points/frame: min=918, median=1033.0, max=1096
+  Unique non-zero instance IDs (within this file): 143
+
+File: scenario-07_sequence-03_cycl_train.h5
+  Radar records: 385198
+  Frames: 379
+  Frame ID range: 0 to 378
+  Points/frame: min=947, median=1017.0, max=1106
+  Unique non-zero instance IDs (within this file): 157
+
+File: scenario-07_sequence-05_ped_train.h5
+  Radar records: 568924
+  Frames: 554
+  Frame ID range: 0 to 553
+  Points/frame: min=960, median=1027.0, max=1117
+  Unique non-zero instance IDs (within this file): 151
+
+File: scenario-08_sequence-01_cycl_train.h5
+  Radar records: 527288
+  Frames: 425
+  Frame ID range: 0 to 424
+  Points/frame: min=1182, median=1241.0, max=1316
+  Unique non-zero instance IDs (within this file): 166
+
+File: scenario-08_sequence-02_cycl_train.h5
+  Radar records: 453854
+  Frames: 369
+  Frame ID range: 0 to 368
+  Points/frame: min=519, median=1232.0, max=1297
+  Unique non-zero instance IDs (within this file): 123
+
+File: scenario-08_sequence-05_ped_train.h5
+  Radar records: 587736
+  Frames: 489
+  Frame ID range: 0 to 488
+  Points/frame: min=1138, median=1201.0, max=1288
+  Unique non-zero instance IDs (within this file): 85
+
+File: scenario-08_sequence-07_ped_train.h5
+  Radar records: 382878
+  Frames: 324
+  Frame ID range: 0 to 323
+  Points/frame: min=723, median=1183.0, max=1251
+  Unique non-zero instance IDs (within this file): 55
+
+File: scenario-09_sequence-01_cycl_train.h5
+  Radar records: 351780
+  Frames: 330
+  Frame ID range: 0 to 329
+  Points/frame: min=930, median=1069.0, max=1191
+  Unique non-zero instance IDs (within this file): 25
+
+File: scenario-09_sequence-02_cycl_train.h5
+  Radar records: 291497
+  Frames: 276
+  Frame ID range: 0 to 275
+  Points/frame: min=918, median=1054.0, max=1176
+  Unique non-zero instance IDs (within this file): 24
+
+File: scenario-10_sequence-01_cycl_train.h5
+  Radar records: 373859
+  Frames: 224
+  Frame ID range: 0 to 223
+  Points/frame: min=782, median=1684.0, max=1775
+  Unique non-zero instance IDs (within this file): 94
+
+File: scenario-10_sequence-02_cycl_train.h5
+  Radar records: 418991
+  Frames: 250
+  Frame ID range: 0 to 249
+  Points/frame: min=1421, median=1688.0, max=1766
+  Unique non-zero instance IDs (within this file): 89
+
+File: scenario-10_sequence-03_ped_train.h5
+  Radar records: 615708
+  Frames: 371
+  Frame ID range: 0 to 370
+  Points/frame: min=1443, median=1664.0, max=1766
+  Unique non-zero instance IDs (within this file): 100
+
+File: scenario-10_sequence-04_ped_train.h5
+  Radar records: 507147
+  Frames: 306
+  Frame ID range: 0 to 305
+  Points/frame: min=1471, median=1661.5, max=1771
+  Unique non-zero instance IDs (within this file): 72
+
+File: scenario-12_sequence-01_cycl_train.h5
+  Radar records: 333616
+  Frames: 250
+  Frame ID range: 0 to 249
+  Points/frame: min=497, median=1344.0, max=1484
+  Unique non-zero instance IDs (within this file): 70
+
+File: scenario-12_sequence-02_cycl_train.h5
+  Radar records: 238313
+  Frames: 175
+  Frame ID range: 0 to 174
+  Points/frame: min=1180, median=1366.0, max=1510
+  Unique non-zero instance IDs (within this file): 44
+
+File: scenario-12_sequence-05_ped_train.h5
+  Radar records: 460763
+  Frames: 342
+  Frame ID range: 0 to 341
+  Points/frame: min=858, median=1354.0, max=1473
+  Unique non-zero instance IDs (within this file): 78
+
+File: scenario-12_sequence-06_ped_train.h5
+  Radar records: 447501
+  Frames: 330
+  Frame ID range: 0 to 329
+  Points/frame: min=528, median=1360.0, max=1475
+  Unique non-zero instance IDs (within this file): 67
+
+File: scenario-13_sequence-01_cycl_train.h5
+  Radar records: 273910
+  Frames: 275
+  Frame ID range: 0 to 274
+  Points/frame: min=935, median=995.0, max=1074
+  Unique non-zero instance IDs (within this file): 79
+
+File: scenario-13_sequence-02_cycl_train.h5
+  Radar records: 251967
+  Frames: 252
+  Frame ID range: 0 to 251
+  Points/frame: min=942, median=996.0, max=1071
+  Unique non-zero instance IDs (within this file): 96
+
+File: scenario-13_sequence-05_ped_train.h5
+  Radar records: 371358
+  Frames: 375
+  Frame ID range: 0 to 374
+  Points/frame: min=933, median=989.0, max=1067
+  Unique non-zero instance IDs (within this file): 88
+
+File: scenario-13_sequence-06_ped_train.h5
+  Radar records: 375210
+  Frames: 382
+  Frame ID range: 0 to 381
+  Points/frame: min=504, median=982.0, max=1085
+  Unique non-zero instance IDs (within this file): 103
+
+File: scenario-15_sequence-01_cycl_train.h5
+  Radar records: 148099
+  Frames: 251
+  Frame ID range: 0 to 250
+  Points/frame: min=284, median=589.0, max=675
+  Unique non-zero instance IDs (within this file): 79
+
+File: scenario-15_sequence-02_cycl_train.h5
+  Radar records: 150926
+  Frames: 259
+  Frame ID range: 0 to 258
+  Points/frame: min=529, median=580.0, max=679
+  Unique non-zero instance IDs (within this file): 71
+
+File: scenario-15_sequence-05_ped_train.h5
+  Radar records: 269962
+  Frames: 461
+  Frame ID range: 0 to 460
+  Points/frame: min=270, median=585.0, max=639
+  Unique non-zero instance IDs (within this file): 62
+
+File: scenario-15_sequence-06_ped_train.h5
+  Radar records: 290283
+  Frames: 488
+  Frame ID range: 0 to 487
+  Points/frame: min=555, median=595.0, max=639
+  Unique non-zero instance IDs (within this file): 58
+
+File: scenario-15_sequence-07_ped_train.h5
+  Radar records: 288855
+  Frames: 479
+  Frame ID range: 0 to 478
+  Points/frame: min=293, median=601.0, max=665
+  Unique non-zero instance IDs (within this file): 75
+
+File: scenario-16_sequence-01_cycl_train.h5
+  Radar records: 101348
+  Frames: 273
+  Frame ID range: 0 to 272
+  Points/frame: min=329, median=369.0, max=445
+  Unique non-zero instance IDs (within this file): 122
+
+File: scenario-16_sequence-02_cycl_train.h5
+  Radar records: 103828
+  Frames: 278
+  Frame ID range: 0 to 277
+  Points/frame: min=333, median=370.5, max=470
+  Unique non-zero instance IDs (within this file): 164
+
+File: scenario-16_sequence-05_ped_train.h5
+  Radar records: 232292
+  Frames: 525
+  Frame ID range: 0 to 524
+  Points/frame: min=127, median=442.0, max=508
+  Unique non-zero instance IDs (within this file): 211
+
+File: scenario-16_sequence-06_ped_train.h5
+  Radar records: 254302
+  Frames: 569
+  Frame ID range: 0 to 568
+  Points/frame: min=397, median=446.0, max=496
+  Unique non-zero instance IDs (within this file): 224
+
+File: scenario-20_sequence-01_cycl_train.h5
+  Radar records: 232978
+  Frames: 258
+  Frame ID range: 0 to 257
+  Points/frame: min=787, median=904.0, max=953
+  Unique non-zero instance IDs (within this file): 46
+
+File: scenario-20_sequence-02_cycl_train.h5
+  Radar records: 359388
+  Frames: 401
+  Frame ID range: 0 to 400
+  Points/frame: min=780, median=896.0, max=966
+  Unique non-zero instance IDs (within this file): 48
+
+File: scenario-20_sequence-03_cycl_train.h5
+  Radar records: 370337
+  Frames: 416
+  Frame ID range: 0 to 415
+  Points/frame: min=806, median=890.0, max=937
+  Unique non-zero instance IDs (within this file): 35
+
+File: scenario-20_sequence-04_cycl_train.h5
+  Radar records: 359606
+  Frames: 405
+  Frame ID range: 0 to 404
+  Points/frame: min=817, median=887.0, max=943
+  Unique non-zero instance IDs (within this file): 39
+
+File: scenario-20_sequence-05_ped_train.h5
+  Radar records: 445182
+  Frames: 508
+  Frame ID range: 0 to 507
+  Points/frame: min=333, median=878.0, max=919
+  Unique non-zero instance IDs (within this file): 59
+
+File: scenario-20_sequence-06_ped_train.h5
+  Radar records: 448511
+  Frames: 517
+  Frame ID range: 0 to 516
+  Points/frame: min=321, median=869.0, max=911
+  Unique non-zero instance IDs (within this file): 64
+
+File: scenario-20_sequence-07_ped_train.h5
+  Radar records: 417417
+  Frames: 478
+  Frame ID range: 0 to 477
+  Points/frame: min=545, median=873.0, max=915
+  Unique non-zero instance IDs (within this file): 56
+
+File: scenario-20_sequence-08_ped_train.h5
+  Radar records: 438714
+  Frames: 508
+  Frame ID range: 0 to 507
+  Points/frame: min=825, median=862.0, max=923
+  Unique non-zero instance IDs (within this file): 71
+
+File: scenario-21_sequence-01_cycl_train.h5
+  Radar records: 184672
+  Frames: 200
+  Frame ID range: 0 to 199
+  Points/frame: min=393, median=927.0, max=982
+  Unique non-zero instance IDs (within this file): 57
+
+File: scenario-21_sequence-02_cycl_train.h5
+  Radar records: 169053
+  Frames: 184
+  Frame ID range: 0 to 183
+  Points/frame: min=350, median=922.5, max=983
+  Unique non-zero instance IDs (within this file): 48
+
+File: scenario-21_sequence-03_cycl_train.h5
+  Radar records: 179295
+  Frames: 193
+  Frame ID range: 0 to 192
+  Points/frame: min=555, median=932.0, max=984
+  Unique non-zero instance IDs (within this file): 46
+
+File: scenario-21_sequence-04_ped_train.h5
+  Radar records: 286318
+  Frames: 309
+  Frame ID range: 0 to 308
+  Points/frame: min=541, median=929.0, max=992
+  Unique non-zero instance IDs (within this file): 52
+
+File: scenario-21_sequence-05_ped_train.h5
+  Radar records: 294126
+  Frames: 316
+  Frame ID range: 0 to 315
+  Points/frame: min=872, median=931.0, max=974
+  Unique non-zero instance IDs (within this file): 81
+
+File: scenario-21_sequence-06_ped_train.h5
+  Radar records: 276411
+  Frames: 298
+  Frame ID range: 0 to 297
+  Points/frame: min=887, median=926.0, max=979
+  Unique non-zero instance IDs (within this file): 81
+
+TRAIN SUMMARY
+Files: 75
+Radar records: 25869695
+Total distinct frame IDs across files: 29907
+
+
+===========================================================================
+SPLIT: VAL
+HDF5 files: 8
+===========================================================================
+
+File: scenario-01_sequence-06_ped_val.h5
+  Radar records: 231734
+  Frames: 480
+  Frame ID range: 0 to 479
+  Points/frame: min=447, median=482.0, max=524
+  Unique non-zero instance IDs (within this file): 51
+
+File: scenario-02_sequence-03_cycl_val.h5
+  Radar records: 254287
+  Frames: 442
+  Frame ID range: 0 to 441
+  Points/frame: min=242, median=576.0, max=633
+  Unique non-zero instance IDs (within this file): 47
+
+File: scenario-03_sequence-08_ped_val.h5
+  Radar records: 508016
+  Frames: 657
+  Frame ID range: 0 to 656
+  Points/frame: min=316, median=773.0, max=835
+  Unique non-zero instance IDs (within this file): 63
+
+File: scenario-04_sequence-04_cycl_val.h5
+  Radar records: 250324
+  Frames: 385
+  Frame ID range: 0 to 384
+  Points/frame: min=334, median=650.0, max=736
+  Unique non-zero instance IDs (within this file): 92
+
+File: scenario-05_sequence-06_ped_val.h5
+  Radar records: 596089
+  Frames: 504
+  Frame ID range: 0 to 503
+  Points/frame: min=576, median=1182.0, max=1251
+  Unique non-zero instance IDs (within this file): 157
+
+File: scenario-06_sequence-03_cycl_val.h5
+  Radar records: 383317
+  Frames: 382
+  Frame ID range: 0 to 381
+  Points/frame: min=881, median=1006.0, max=1061
+  Unique non-zero instance IDs (within this file): 139
+
+File: scenario-07_sequence-07_ped_val.h5
+  Radar records: 707405
+  Frames: 697
+  Frame ID range: 0 to 696
+  Points/frame: min=339, median=1015.0, max=1089
+  Unique non-zero instance IDs (within this file): 182
+
+File: scenario-15_sequence-03_cycl_val.h5
+  Radar records: 144174
+  Frames: 246
+  Frame ID range: 0 to 245
+  Points/frame: min=534, median=581.0, max=683
+  Unique non-zero instance IDs (within this file): 61
+
+VAL SUMMARY
+Files: 8
+Radar records: 3075346
+Total distinct frame IDs across files: 3793
+
+
+===========================================================================
+SPLIT: TEST
+HDF5 files: 28
+===========================================================================
+
+File: scenario-11_sequence-01_cycl_test.h5
+  Radar records: 253320
+  Frames: 214
+  Frame ID range: 0 to 213
+  Points/frame: min=434, median=1186.0, max=1249
+  Unique non-zero instance IDs (within this file): 39
+
+File: scenario-11_sequence-02_cycl_test.h5
+  Radar records: 194219
+  Frames: 163
+  Frame ID range: 0 to 162
+  Points/frame: min=745, median=1193.0, max=1273
+  Unique non-zero instance IDs (within this file): 42
+
+File: scenario-11_sequence-03_ped_test.h5
+  Radar records: 265203
+  Frames: 222
+  Frame ID range: 0 to 221
+  Points/frame: min=475, median=1196.5, max=1273
+  Unique non-zero instance IDs (within this file): 32
+
+File: scenario-14_sequence-01_cycl_test.h5
+  Radar records: 196076
+  Frames: 352
+  Frame ID range: 0 to 351
+  Points/frame: min=301, median=556.0, max=639
+  Unique non-zero instance IDs (within this file): 83
+
+File: scenario-14_sequence-02_cycl_test.h5
+  Radar records: 187470
+  Frames: 336
+  Frame ID range: 0 to 335
+  Points/frame: min=301, median=556.5, max=652
+  Unique non-zero instance IDs (within this file): 67
+
+File: scenario-14_sequence-05_ped_test.h5
+  Radar records: 317540
+  Frames: 582
+  Frame ID range: 0 to 581
+  Points/frame: min=470, median=544.0, max=640
+  Unique non-zero instance IDs (within this file): 75
+
+File: scenario-14_sequence-06_ped_test.h5
+  Radar records: 306035
+  Frames: 567
+  Frame ID range: 0 to 566
+  Points/frame: min=487, median=537.0, max=600
+  Unique non-zero instance IDs (within this file): 89
+
+File: scenario-14_sequence-07_ped_test.h5
+  Radar records: 323454
+  Frames: 598
+  Frame ID range: 0 to 597
+  Points/frame: min=489, median=539.0, max=638
+  Unique non-zero instance IDs (within this file): 126
+
+File: scenario-17_sequence-01_cycl_test.h5
+  Radar records: 142280
+  Frames: 235
+  Frame ID range: 0 to 234
+  Points/frame: min=284, median=604.0, max=674
+  Unique non-zero instance IDs (within this file): 63
+
+File: scenario-17_sequence-02_cycl_test.h5
+  Radar records: 127847
+  Frames: 212
+  Frame ID range: 0 to 211
+  Points/frame: min=272, median=604.0, max=664
+  Unique non-zero instance IDs (within this file): 51
+
+File: scenario-17_sequence-03_ped_test.h5
+  Radar records: 229398
+  Frames: 384
+  Frame ID range: 0 to 383
+  Points/frame: min=561, median=597.0, max=673
+  Unique non-zero instance IDs (within this file): 57
+
+File: scenario-17_sequence-04_ped_test.h5
+  Radar records: 227178
+  Frames: 378
+  Frame ID range: 0 to 377
+  Points/frame: min=556, median=600.0, max=649
+  Unique non-zero instance IDs (within this file): 67
+
+File: scenario-17_sequence-05_ped_test.h5
+  Radar records: 195630
+  Frames: 324
+  Frame ID range: 0 to 323
+  Points/frame: min=562, median=603.0, max=682
+  Unique non-zero instance IDs (within this file): 26
+
+File: scenario-18_sequence-01_cycl_test.h5
+  Radar records: 152548
+  Frames: 216
+  Frame ID range: 0 to 215
+  Points/frame: min=277, median=705.0, max=764
+  Unique non-zero instance IDs (within this file): 40
+
+File: scenario-18_sequence-02_cycl_test.h5
+  Radar records: 138016
+  Frames: 197
+  Frame ID range: 0 to 196
+  Points/frame: min=656, median=699.0, max=758
+  Unique non-zero instance IDs (within this file): 32
+
+File: scenario-18_sequence-03_cycl_test.h5
+  Radar records: 138624
+  Frames: 199
+  Frame ID range: 0 to 198
+  Points/frame: min=283, median=696.0, max=757
+  Unique non-zero instance IDs (within this file): 38
+
+File: scenario-18_sequence-04_cycl_test.h5
+  Radar records: 132787
+  Frames: 190
+  Frame ID range: 0 to 189
+  Points/frame: min=652, median=697.0, max=767
+  Unique non-zero instance IDs (within this file): 38
+
+File: scenario-18_sequence-05_ped_test.h5
+  Radar records: 249135
+  Frames: 357
+  Frame ID range: 0 to 356
+  Points/frame: min=410, median=695.0, max=768
+  Unique non-zero instance IDs (within this file): 50
+
+File: scenario-18_sequence-06_ped_test.h5
+  Radar records: 225837
+  Frames: 327
+  Frame ID range: 0 to 326
+  Points/frame: min=646, median=691.0, max=759
+  Unique non-zero instance IDs (within this file): 47
+
+File: scenario-18_sequence-07_ped_test.h5
+  Radar records: 238743
+  Frames: 344
+  Frame ID range: 0 to 343
+  Points/frame: min=277, median=694.0, max=749
+  Unique non-zero instance IDs (within this file): 35
+
+File: scenario-18_sequence-08_ped_test.h5
+  Radar records: 243135
+  Frames: 350
+  Frame ID range: 0 to 349
+  Points/frame: min=650, median=693.5, max=750
+  Unique non-zero instance IDs (within this file): 43
+
+File: scenario-19_sequence-01_cycl_test.h5
+  Radar records: 166310
+  Frames: 236
+  Frame ID range: 0 to 235
+  Points/frame: min=668, median=704.0, max=760
+  Unique non-zero instance IDs (within this file): 48
+
+File: scenario-19_sequence-02_cycl_test.h5
+  Radar records: 152731
+  Frames: 216
+  Frame ID range: 0 to 215
+  Points/frame: min=664, median=706.0, max=767
+  Unique non-zero instance IDs (within this file): 33
+
+File: scenario-19_sequence-03_cycl_test.h5
+  Radar records: 166367
+  Frames: 236
+  Frame ID range: 0 to 235
+  Points/frame: min=415, median=703.0, max=767
+  Unique non-zero instance IDs (within this file): 46
+
+File: scenario-19_sequence-05_ped_test.h5
+  Radar records: 270548
+  Frames: 383
+  Frame ID range: 0 to 382
+  Points/frame: min=661, median=704.0, max=784
+  Unique non-zero instance IDs (within this file): 42
+
+File: scenario-19_sequence-06_ped_test.h5
+  Radar records: 287145
+  Frames: 408
+  Frame ID range: 0 to 407
+  Points/frame: min=660, median=701.0, max=774
+  Unique non-zero instance IDs (within this file): 49
+
+File: scenario-19_sequence-07_ped_test.h5
+  Radar records: 296550
+  Frames: 419
+  Frame ID range: 0 to 418
+  Points/frame: min=663, median=705.0, max=781
+  Unique non-zero instance IDs (within this file): 48
+
+File: scenario-19_sequence-08_ped_test.h5
+  Radar records: 317323
+  Frames: 448
+  Frame ID range: 0 to 447
+  Points/frame: min=668, median=705.0, max=783
+  Unique non-zero instance IDs (within this file): 52
+
+TEST SUMMARY
+Files: 28
+Radar records: 6141449
+Total distinct frame IDs across files: 9093
+
+
+===========================================================================
+OVERALL SUMMARY
+===========================================================================
+Files inspected: 111
+Radar records: 35086490
+Frame IDs counted within files: 42793
+
+LABEL ID / LABEL MAPPING AND RECORD COUNTS
+ -4011 | large_vehicle_other-object_real-object_sketchy          |          158
+ -3011 | car_other-object_real-object_sketchy                    |         9498
+ -2132 | cyclist_main-vru_type1-or-2_2nd-bounce_sketchy          |           15
+ -2126 | cyclist_main-vru_type1_2nd-or-3rd-bounce_sketchy        |            5
+ -2124 | cyclist_main-vru_type1_3rd-bounce_sketchy               |           29
+ -2122 | cyclist_main-vru_type1_2nd-bounce_sketchy               |           46
+ -2120 | cyclist_main-vru_type1-bounce_sketchy                   |           22
+ -2112 | cyclist_main-vru_type1_2nd-bounce_sketchy               |          173
+ -2111 | cyclist_main-vru_real-object_sketchy                    |           53
+ -2110 | cyclist_main-vru_type1-bounce_sketchy                   |          410
+ -2100 | cyclist_main-vru_multi-path-reflection_sketchy          |          229
+ -1132 | pedestrian_main-vru_type1-or-2_2nd-bounce_sketchy       |           12
+ -1126 | pedestrian_main-vru_type1_2nd-or-3rd-bounce_sketchy     |           12
+ -1124 | pedestrian_main-vru_type1_3rd-bounce_sketchy            |           65
+ -1122 | pedestrian_main-vru_type1_2nd-bounce_sketchy            |           56
+ -1120 | pedestrian_main-vru_type1-bounce_sketchy                |            2
+ -1112 | pedestrian_main-vru_type1_2nd-bounce_sketchy            |           72
+ -1111 | pedestrian_main-vru_real-object_sketchy                 |           60
+ -1110 | pedestrian_main-vru_type1-bounce_sketchy                |           10
+ -1100 | pedestrian_main-vru_multi-path-reflection_sketchy       |           50
+ -1011 | pedestrian_other-object_real-object_group_sketchy       |          162
+ -1011 | pedestrian_other-object_real-object_sketchy             |         1882
+    -2 | noise                                                   |          647
+    -1 | ignore                                                  |       942122
+     0 | background                                              |     33366364
+  1011 | pedestrian_other-object_real-object                     |        37346
+  1011 | pedestrian_other-object_real-object_group               |         4429
+  1100 | pedestrian_main-vru_multi-path-reflection               |         8678
+  1110 | pedestrian_main-vru_type1-bounce                        |          553
+  1111 | pedestrian_main-vru_real-object                         |       316990
+  1112 | pedestrian_main-vru_type1_2nd-bounce                    |        23236
+  1113 | pedestrian_main-vru_type1_1st-or-2nd-bounce             |         1861
+  1120 | pedestrian_main-vru_type1-bounce                        |          774
+  1122 | pedestrian_main-vru_type1_2nd-bounce                    |        20002
+  1124 | pedestrian_main-vru_type1_3rd-bounce                    |        22734
+  1126 | pedestrian_main-vru_type1_2nd-or-3rd-bounce             |         1855
+  1132 | pedestrian_main-vru_type1-or-2_2nd-bounce               |          186
+  2011 | cyclist_other-object_real-object                        |          202
+  2100 | cyclist_main-vru_multi-path-reflection                  |         5575
+  2110 | cyclist_main-vru_type1-bounce                           |          602
+  2111 | cyclist_main-vru_real-object                            |       253596
+  2112 | cyclist_main-vru_type1_2nd-bounce                       |        13979
+  2113 | cyclist_main-vru_type1_1st-or-2nd-bounce                |         2186
+  2120 | cyclist_main-vru_type1-bounce                           |          398
+  2122 | cyclist_main-vru_type1_2nd-bounce                       |        12571
+  2124 | cyclist_main-vru_type1_3rd-bounce                       |        17183
+  2126 | cyclist_main-vru_type1_2nd-or-3rd-bounce                |         2302
+  2132 | cyclist_main-vru_type1-or-2_2nd-bounce                  |          418
+  3011 | car_other-object_real-object                            |        14328
+  4011 | large_vehicle_other-object_real-object                  |         2218
+  5011 | motorcycle_other-object_real-object                     |          134
+
+RADAR SENSOR COUNTS
+left            | 16537394
+right           | 18549096
+
+MIRROR FIELD COUNTS
+                     | 34964631
+building             | 8060
+building_left        | 11572
+building_right       | 164
+car                  | 507
+cars                 | 8656
+center_wall          | 12635
+containers_and_buildings | 4382
+curbstone            | 2192
+curbstone_left       | 143
+ego_vehicle          | 462
+first_car            | 3995
+garage_door          | 3011
+garage_front_left    | 1578
+garage_front_right   | 15916
+gray_metal_construction | 131
+green_container      | 998
+guard_rail           | 7429
+house                | 3389
+house_center         | 2426
+house_left           | 662
+lamp_post            | 61
+marble_wall          | 6314
+metal_container_with_trashcans | 65
+metal_mesh_gate      | 172
+other                | 32
+second_car           | 38
+truck_with_trailer   | 1792
+truck_with_trailer_underside | 41
+wall                 | 11330
+white_container      | 2737
+white_wall           | 10969
+
+Audit completed.

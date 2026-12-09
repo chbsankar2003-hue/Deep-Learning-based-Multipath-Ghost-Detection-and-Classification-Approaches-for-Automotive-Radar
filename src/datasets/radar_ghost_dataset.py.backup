@@ -1,0 +1,235 @@
+from pathlib import Path
+
+import h5py
+import numpy as np
+import torch
+from torch.utils.data import Dataset
+
+
+class RadarGhostDataset(Dataset):
+    """
+    PyTorch dataset for the original Radar Ghost Dataset.
+
+    One item = one radar frame from one HDF5 sequence.
+
+    Frame identity is represented by:
+        sequence filename + frame number
+    """
+
+    SPLITS = ("train", "val", "test")
+
+    def __init__(self, root=None, split="train"):
+
+        if split not in self.SPLITS:
+            raise ValueError(f"Unknown split: {split}")
+
+        self.root = (
+            Path(root)
+            if root is not None
+            else Path.home() / "Datasets/RadarGhostDataset/original"
+        )
+
+        self.split = split
+        self.folder = self.root / split
+
+        if not self.folder.exists():
+            raise FileNotFoundError(self.folder)
+
+        self.files = sorted(self.folder.glob("*.h5"))
+
+        if not self.files:
+            raise RuntimeError(f"No HDF5 files found in {self.folder}")
+
+        # Each entry stores:
+        # (HDF5 filename, frame number, row indices within radar table)
+        self.samples = []
+
+        self._build_frame_index()
+
+    def _build_frame_index(self):
+
+        print(f"Indexing {self.split} sequences...")
+
+        for file_path in self.files:
+
+            with h5py.File(file_path, "r") as f:
+
+                if "radar" not in f:
+                    raise KeyError(f"No radar dataset in {file_path}")
+
+                frame_ids = f["radar"]["frame"][:]
+
+                unique_frames = np.unique(frame_ids)
+
+                for frame_id in unique_frames:
+
+                    indices = np.flatnonzero(
+                        frame_ids == frame_id
+                    )
+
+                    self.samples.append(
+                        (
+                            file_path,
+                            int(frame_id),
+                            indices
+                        )
+                    )
+
+        print(f"Sequences indexed: {len(self.files)}")
+        print(f"Frames indexed: {len(self.samples)}")
+
+    @staticmethod
+    def decode_text(value):
+
+        if isinstance(value, bytes):
+            return value.decode("utf-8", errors="replace")
+
+        return str(value)
+
+    @staticmethod
+    def decode_labels(raw_labels):
+
+        raw = np.asarray(raw_labels, dtype=np.int64)
+
+        sketchy = raw < -2
+
+        absolute = np.abs(raw)
+
+        # CMTO digits
+        class_id = (absolute // 1000) % 10
+        main_id = (absolute // 100) % 10
+        bounce_type = (absolute // 10) % 10
+        bounce_order = absolute % 10
+
+        special = np.isin(raw, [0, -1, -2])
+
+        valid_code = (~special) & (class_id >= 1) & (class_id <= 5)
+
+        real_object = (
+            valid_code
+            & (~sketchy)
+            & (bounce_type == 1)
+            & (bounce_order == 1)
+        )
+
+        # A conservative initial definition:
+        # detailed, non-sketchy multipath labels for main
+        # pedestrian/cyclist objects.
+        #
+        # Generic/undecided labels remain available in raw labels,
+        # but are not assigned a definite ghost class here.
+        ghost_object = (
+            valid_code
+            & (~sketchy)
+            & np.isin(class_id, [1, 2])
+            & (main_id == 1)
+            & (bounce_type != 0)
+            & (bounce_order != 0)
+            & (~real_object)
+        )
+
+        # 0 = background or not assigned to a definite target class
+        # 1 = real object
+        # 2 = detailed multipath ghost
+        # -1 = ignored/uncertain/undecided
+        target_label = np.zeros(len(raw), dtype=np.int64)
+
+        target_label[real_object] = 1
+        target_label[ghost_object] = 2
+
+        ignored = (
+            np.isin(raw, [-1, -2])
+            | sketchy
+            | (
+                valid_code
+                & (~real_object)
+                & (~ghost_object)
+            )
+        )
+
+        target_label[ignored] = -1
+
+        return {
+            "raw_label_id": raw,
+            "class_id": class_id,
+            "main_id": main_id,
+            "bounce_type": bounce_type,
+            "bounce_order": bounce_order,
+            "sketchy": sketchy,
+            "real_object": real_object,
+            "ghost_object": ghost_object,
+            "target_label": target_label,
+        }
+
+    def __len__(self):
+        return len(self.samples)
+
+    def __getitem__(self, index):
+
+        file_path, frame_id, indices = self.samples[index]
+
+        with h5py.File(file_path, "r") as f:
+
+            records = f["radar"][indices]
+
+        # Physical input features used by the paper:
+        x = np.asarray(records["x_cc"], dtype=np.float32)
+        y = np.asarray(records["y_cc"], dtype=np.float32)
+        velocity = np.asarray(records["vr_sc"], dtype=np.float32)
+        amplitude = np.asarray(records["amp"], dtype=np.float32)
+
+        features = np.column_stack(
+            [x, y, velocity, amplitude]
+        ).astype(np.float32)
+
+        raw_labels = records["label_id"]
+
+        labels = self.decode_labels(raw_labels)
+
+        instance_ids = np.asarray(
+            records["instance_id"],
+            dtype=np.int64
+        )
+
+        sensors = np.asarray(
+            [
+                self.decode_text(v)
+                for v in records["sensor"]
+            ]
+        )
+
+        mirror = np.asarray(
+            [
+                self.decode_text(v)
+                for v in records["mirror"]
+            ]
+        )
+
+        human_labels = np.asarray(
+            [
+                self.decode_text(v)
+                for v in records["human_readable_label"]
+            ]
+        )
+
+        uuids = np.asarray(
+            [
+                self.decode_text(v)
+                for v in records["uuid"]
+            ]
+        )
+
+        return {
+            "features": torch.from_numpy(features),
+            "frame_id": frame_id,
+            "sequence": file_path.name,
+            "instance_ids": torch.from_numpy(instance_ids),
+            "sensor": sensors,
+            "mirror": mirror,
+            "human_readable_label": human_labels,
+            "uuid": uuids,
+            "labels": {
+                key: torch.from_numpy(value)
+                for key, value in labels.items()
+            },
+        }

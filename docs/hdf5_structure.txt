@@ -1,0 +1,15 @@
+
+========== FILE: scenario-01_sequence-01_cycl_train.h5 ==========
+Top-level keys: ['lidar', 'radar']
+[DATASET] lidar | shape=(360300,) | dtype=[('timestamp', '<i8'), ('r_sc', '<f8'), ('theta_sc', '<f8'), ('phi_sc', '<f8'), ('x_cc', '<f8'), ('y_cc', '<f8'), ('z_cc', '<f8'), ('uuid', 'S33')] | size=360300
+[DATASET] radar | shape=(121223,) | dtype=[('frame', '<i4'), ('frame_timestamp', '<i8'), ('timestamp', '<i8'), ('sensor', 'S6'), ('x_cc', '<f8'), ('y_cc', '<f8'), ('r_sc', '<f8'), ('phi_sc', '<f8'), ('vr_sc', '<f8'), ('amp', '<f8'), ('uuid', 'S33'), ('label_id', '<i4'), ('instance_id', '<i4'), ('human_readable_label', 'S55'), ('group', '?'), ('mirror', 'S35')] | size=121223
+
+========== FILE: scenario-01_sequence-06_ped_val.h5 ==========
+Top-level keys: ['lidar', 'radar']
+[DATASET] lidar | shape=(779442,) | dtype=[('timestamp', '<i8'), ('r_sc', '<f8'), ('theta_sc', '<f8'), ('phi_sc', '<f8'), ('x_cc', '<f8'), ('y_cc', '<f8'), ('z_cc', '<f8'), ('uuid', 'S33')] | size=779442
+[DATASET] radar | shape=(231734,) | dtype=[('frame', '<i4'), ('frame_timestamp', '<i8'), ('timestamp', '<i8'), ('sensor', 'S6'), ('x_cc', '<f8'), ('y_cc', '<f8'), ('r_sc', '<f8'), ('phi_sc', '<f8'), ('vr_sc', '<f8'), ('amp', '<f8'), ('uuid', 'S33'), ('label_id', '<i4'), ('instance_id', '<i4'), ('human_readable_label', 'S55'), ('group', '?'), ('mirror', 'S35')] | size=231734
+
+========== FILE: scenario-11_sequence-01_cycl_test.h5 ==========
+Top-level keys: ['lidar', 'radar']
+[DATASET] lidar | shape=(505316,) | dtype=[('timestamp', '<i8'), ('r_sc', '<f8'), ('theta_sc', '<f8'), ('phi_sc', '<f8'), ('x_cc', '<f8'), ('y_cc', '<f8'), ('z_cc', '<f8'), ('uuid', 'S33')] | size=505316
+[DATASET] radar | shape=(253320,) | dtype=[('frame', '<i4'), ('frame_timestamp', '<i8'), ('timestamp', '<i8'), ('sensor', 'S6'), ('x_cc', '<f8'), ('y_cc', '<f8'), ('r_sc', '<f8'), ('phi_sc', '<f8'), ('vr_sc', '<f8'), ('amp', '<f8'), ('uuid', 'S33'), ('label_id', '<i4'), ('instance_id', '<i4'), ('human_readable_label', 'S55'), ('group', '?'), ('mirror', 'S35')] | size=253320
