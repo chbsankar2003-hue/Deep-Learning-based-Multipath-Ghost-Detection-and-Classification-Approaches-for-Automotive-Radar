@@ -126,10 +126,10 @@ def main():
 
     print("\n========== VALIDATION DATA SUMMARY ==========")
     print("Valid radar points:", len(targets))
-    print("Ghost points:", int(targets.sum()))
-    print("Non-ghost points:", int((~targets).sum()))
+    print("Target points (real + ghost):", int(targets.sum()))
+    print("Background points:", int((~targets).sum()))
     print("Skipped frames:", skipped_frames)
-    print("Ghost percentage:", f"{100 * targets.mean():.6f}%")
+    print("Target percentage:", f"{100 * targets.mean():.6f}%")
 
     default_result = calculate_metrics(
         probabilities, targets, 0.50
@@ -170,7 +170,7 @@ def main():
         print(f"{key}: {value}")
 
     output_path = Path(
-        "outputs/pagnn_stage1/global_threshold_results.csv"
+        "outputs/pagnn_stage1/global_target_threshold_results.csv"
     )
 
     with output_path.open("w", newline="") as file:

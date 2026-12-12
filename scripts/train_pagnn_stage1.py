@@ -108,7 +108,11 @@ def run_epoch(
     # Randomly sample across the COMPLETE training split.
     # This avoids using only the first sequences in sorted filename order.
     if training:
+        # Draw a fresh subset across the complete training split each epoch.
         indices = random.sample(range(len(dataset)), count)
+    elif max_frames > 0:
+        # Use the same randomly selected validation subset every epoch.
+        indices = random.Random(2026).sample(range(len(dataset)), count)
     else:
         # Evaluate every validation frame when max_frames is zero.
         indices = list(range(count))

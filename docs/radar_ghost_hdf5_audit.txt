@@ -1,0 +1,420 @@
+===========================================================================
+RADAR GHOST DATASET - COMPLETE LABEL AUDIT
+===========================================================================
+Dataset: /home/sankar/Datasets/RadarGhostDataset/original
+
+===========================================================================
+SPLIT: TRAIN
+===========================================================================
+HDF5 files: 75
+Radar detections: 25,869,695
+Total frames across recordings: 29,907
+
+RADAR SENSOR DISTRIBUTION
+  left: 12,110,566
+  right: 13,759,129
+
+LABEL ID DISTRIBUTION
+  -4011: 158
+  -2132: 6
+  -2126: 5
+  -2124: 15
+  -2122: 30
+  -2120: 22
+  -2112: 54
+  -2111: 48
+  -2110: 389
+  -2100: 212
+  -1132: 12
+  -1126: 11
+  -1124: 19
+  -1122: 22
+  -1120: 2
+  -1112: 57
+  -1111: 59
+  -1110: 5
+  -1100: 6
+  -1011: 1,904
+  -2: 504
+  -1: 701,278
+  0: 24,648,081
+  1011: 22,975
+  1100: 7,778
+  1110: 417
+  1111: 204,092
+  1112: 16,712
+  1113: 1,557
+  1120: 624
+  1122: 14,897
+  1124: 18,170
+  1126: 1,239
+  1132: 186
+  2100: 4,920
+  2110: 573
+  2111: 180,676
+  2112: 10,698
+  2113: 1,896
+  2120: 398
+  2122: 9,532
+  2124: 14,086
+  2126: 2,176
+  2132: 306
+  3011: 670
+  4011: 2,218
+
+HUMAN-READABLE LABEL DISTRIBUTION
+  background: 24,648,081
+  ignore: 701,278
+  pedestrian_main-vru_real-object: 204,092
+  cyclist_main-vru_real-object: 180,676
+  pedestrian_main-vru_type1_2nd-bounce: 31,609
+  pedestrian_other-object_real-object: 22,975
+  cyclist_main-vru_type1_2nd-bounce: 20,230
+  pedestrian_main-vru_type1_3rd-bounce: 18,170
+  cyclist_main-vru_type1_3rd-bounce: 14,086
+  pedestrian_main-vru_multi-path-reflection: 7,778
+  cyclist_main-vru_multi-path-reflection: 4,920
+  large_vehicle_other-object_real-object: 2,218
+  cyclist_main-vru_type1_2nd-or-3rd-bounce: 2,176
+  cyclist_main-vru_type1_1st-or-2nd-bounce: 1,896
+  pedestrian_other-object_real-object_sketchy: 1,742
+  pedestrian_main-vru_type1_1st-or-2nd-bounce: 1,557
+  pedestrian_main-vru_type1_2nd-or-3rd-bounce: 1,239
+  pedestrian_main-vru_type1-bounce: 1,041
+  cyclist_main-vru_type1-bounce: 971
+  car_other-object_real-object: 670
+  noise: 504
+  cyclist_main-vru_type1-bounce_sketchy: 411
+  cyclist_main-vru_type1-or-2_2nd-bounce: 306
+  cyclist_main-vru_multi-path-reflection_sketchy: 212
+  pedestrian_main-vru_type1-or-2_2nd-bounce: 186
+  pedestrian_other-object_real-object_group_sketchy: 162
+  large_vehicle_other-object_real-object_sketchy: 158
+  cyclist_main-vru_type1_2nd-bounce_sketchy: 84
+  pedestrian_main-vru_type1_2nd-bounce_sketchy: 79
+  pedestrian_main-vru_real-object_sketchy: 59
+  cyclist_main-vru_real-object_sketchy: 48
+  pedestrian_main-vru_type1_3rd-bounce_sketchy: 19
+  cyclist_main-vru_type1_3rd-bounce_sketchy: 15
+  pedestrian_main-vru_type1-or-2_2nd-bounce_sketchy: 12
+  pedestrian_main-vru_type1_2nd-or-3rd-bounce_sketchy: 11
+  pedestrian_main-vru_type1-bounce_sketchy: 7
+  pedestrian_main-vru_multi-path-reflection_sketchy: 6
+  cyclist_main-vru_type1-or-2_2nd-bounce_sketchy: 6
+  cyclist_main-vru_type1_2nd-or-3rd-bounce_sketchy: 5
+
+OBJECT CLASS DISTRIBUTION (C digit)
+  class 1: 290,744
+  class 2: 226,042
+  class 3: 670
+  class 4: 2,376
+
+Uncertain/sketchy annotations: 3,036
+Group annotations: 162
+
+RECORDING DETAILS
+  scenario-01_sequence-01_cycl_train.h5: detections=121,223, frames=237, frame range=0-236
+  scenario-01_sequence-02_cycl_train.h5: detections=113,332, frames=224, frame range=0-223
+  scenario-01_sequence-03_ped_train.h5: detections=198,947, frames=396, frame range=0-395
+  scenario-01_sequence-04_ped_train.h5: detections=183,123, frames=366, frame range=0-365
+  scenario-01_sequence-05_ped_train.h5: detections=206,666, frames=417, frame range=0-416
+  scenario-02_sequence-01_cycl_train.h5: detections=250,342, frames=433, frame range=0-432
+  scenario-02_sequence-02_cycl_train.h5: detections=279,028, frames=487, frame range=0-486
+  scenario-02_sequence-04_ped_train.h5: detections=398,543, frames=699, frame range=0-698
+  scenario-02_sequence-05_ped_train.h5: detections=380,461, frames=676, frame range=0-675
+  scenario-02_sequence-06_ped_train.h5: detections=404,107, frames=716, frame range=0-715
+  scenario-02_sequence-07_ped_train.h5: detections=394,932, frames=706, frame range=0-705
+  scenario-03_sequence-01_cycl_train.h5: detections=469,132, frames=604, frame range=0-603
+  scenario-03_sequence-02_cycl_train.h5: detections=283,740, frames=365, frame range=0-364
+  scenario-03_sequence-03_cycl_train.h5: detections=264,780, frames=340, frame range=0-339
+  scenario-03_sequence-04_ped_train.h5: detections=461,823, frames=585, frame range=0-584
+  scenario-03_sequence-06_ped_train.h5: detections=453,514, frames=573, frame range=0-572
+  scenario-03_sequence-07_ped_train.h5: detections=522,156, frames=662, frame range=0-661
+  scenario-04_sequence-01_cycl_train.h5: detections=249,804, frames=394, frame range=0-393
+  scenario-04_sequence-02_cycl_train.h5: detections=233,212, frames=373, frame range=0-372
+  scenario-04_sequence-03_cycl_train.h5: detections=235,946, frames=379, frame range=0-378
+  scenario-04_sequence-05_ped_train.h5: detections=265,038, frames=400, frame range=0-399
+  scenario-04_sequence-06_ped_train.h5: detections=233,824, frames=358, frame range=0-357
+  scenario-05_sequence-01_cycl_train.h5: detections=375,776, frames=319, frame range=0-318
+  scenario-05_sequence-02_cycl_train.h5: detections=363,520, frames=313, frame range=0-312
+  scenario-05_sequence-03_ped_train.h5: detections=590,862, frames=511, frame range=0-510
+  scenario-05_sequence-04_ped_train.h5: detections=577,886, frames=496, frame range=0-495
+  scenario-05_sequence-05_ped_train.h5: detections=538,831, frames=456, frame range=0-455
+  scenario-05_sequence-07_cycl_train.h5: detections=410,455, frames=351, frame range=0-350
+  scenario-05_sequence-08_cycl_train.h5: detections=395,819, frames=338, frame range=0-337
+  scenario-06_sequence-01_cycl_train.h5: detections=443,870, frames=439, frame range=0-438
+  scenario-06_sequence-06_ped_train.h5: detections=676,362, frames=679, frame range=0-678
+  scenario-07_sequence-01_cycl_train.h5: detections=373,240, frames=363, frame range=0-362
+  scenario-07_sequence-03_cycl_train.h5: detections=385,198, frames=379, frame range=0-378
+  scenario-07_sequence-05_ped_train.h5: detections=568,924, frames=554, frame range=0-553
+  scenario-08_sequence-01_cycl_train.h5: detections=527,288, frames=425, frame range=0-424
+  scenario-08_sequence-02_cycl_train.h5: detections=453,854, frames=369, frame range=0-368
+  scenario-08_sequence-05_ped_train.h5: detections=587,736, frames=489, frame range=0-488
+  scenario-08_sequence-07_ped_train.h5: detections=382,878, frames=324, frame range=0-323
+  scenario-09_sequence-01_cycl_train.h5: detections=351,780, frames=330, frame range=0-329
+  scenario-09_sequence-02_cycl_train.h5: detections=291,497, frames=276, frame range=0-275
+  scenario-10_sequence-01_cycl_train.h5: detections=373,859, frames=224, frame range=0-223
+  scenario-10_sequence-02_cycl_train.h5: detections=418,991, frames=250, frame range=0-249
+  scenario-10_sequence-03_ped_train.h5: detections=615,708, frames=371, frame range=0-370
+  scenario-10_sequence-04_ped_train.h5: detections=507,147, frames=306, frame range=0-305
+  scenario-12_sequence-01_cycl_train.h5: detections=333,616, frames=250, frame range=0-249
+  scenario-12_sequence-02_cycl_train.h5: detections=238,313, frames=175, frame range=0-174
+  scenario-12_sequence-05_ped_train.h5: detections=460,763, frames=342, frame range=0-341
+  scenario-12_sequence-06_ped_train.h5: detections=447,501, frames=330, frame range=0-329
+  scenario-13_sequence-01_cycl_train.h5: detections=273,910, frames=275, frame range=0-274
+  scenario-13_sequence-02_cycl_train.h5: detections=251,967, frames=252, frame range=0-251
+  scenario-13_sequence-05_ped_train.h5: detections=371,358, frames=375, frame range=0-374
+  scenario-13_sequence-06_ped_train.h5: detections=375,210, frames=382, frame range=0-381
+  scenario-15_sequence-01_cycl_train.h5: detections=148,099, frames=251, frame range=0-250
+  scenario-15_sequence-02_cycl_train.h5: detections=150,926, frames=259, frame range=0-258
+  scenario-15_sequence-05_ped_train.h5: detections=269,962, frames=461, frame range=0-460
+  scenario-15_sequence-06_ped_train.h5: detections=290,283, frames=488, frame range=0-487
+  scenario-15_sequence-07_ped_train.h5: detections=288,855, frames=479, frame range=0-478
+  scenario-16_sequence-01_cycl_train.h5: detections=101,348, frames=273, frame range=0-272
+  scenario-16_sequence-02_cycl_train.h5: detections=103,828, frames=278, frame range=0-277
+  scenario-16_sequence-05_ped_train.h5: detections=232,292, frames=525, frame range=0-524
+  scenario-16_sequence-06_ped_train.h5: detections=254,302, frames=569, frame range=0-568
+  scenario-20_sequence-01_cycl_train.h5: detections=232,978, frames=258, frame range=0-257
+  scenario-20_sequence-02_cycl_train.h5: detections=359,388, frames=401, frame range=0-400
+  scenario-20_sequence-03_cycl_train.h5: detections=370,337, frames=416, frame range=0-415
+  scenario-20_sequence-04_cycl_train.h5: detections=359,606, frames=405, frame range=0-404
+  scenario-20_sequence-05_ped_train.h5: detections=445,182, frames=508, frame range=0-507
+  scenario-20_sequence-06_ped_train.h5: detections=448,511, frames=517, frame range=0-516
+  scenario-20_sequence-07_ped_train.h5: detections=417,417, frames=478, frame range=0-477
+  scenario-20_sequence-08_ped_train.h5: detections=438,714, frames=508, frame range=0-507
+  scenario-21_sequence-01_cycl_train.h5: detections=184,672, frames=200, frame range=0-199
+  scenario-21_sequence-02_cycl_train.h5: detections=169,053, frames=184, frame range=0-183
+  scenario-21_sequence-03_cycl_train.h5: detections=179,295, frames=193, frame range=0-192
+  scenario-21_sequence-04_ped_train.h5: detections=286,318, frames=309, frame range=0-308
+  scenario-21_sequence-05_ped_train.h5: detections=294,126, frames=316, frame range=0-315
+  scenario-21_sequence-06_ped_train.h5: detections=276,411, frames=298, frame range=0-297
+
+===========================================================================
+SPLIT: VAL
+===========================================================================
+HDF5 files: 8
+Radar detections: 3,075,346
+Total frames across recordings: 3,793
+
+RADAR SENSOR DISTRIBUTION
+  left: 1,366,632
+  right: 1,708,714
+
+LABEL ID DISTRIBUTION
+  -3011: 9,485
+  -2132: 9
+  -2122: 2
+  -2110: 3
+  -2100: 3
+  -1126: 1
+  -1112: 2
+  -1110: 1
+  -1100: 1
+  -1011: 86
+  -2: 94
+  -1: 233,829
+  0: 2,774,262
+  1011: 5,560
+  1100: 375
+  1110: 100
+  1111: 26,562
+  1112: 1,272
+  1113: 284
+  1120: 150
+  1122: 963
+  1124: 1,088
+  1126: 615
+  2011: 202
+  2100: 93
+  2110: 17
+  2111: 18,714
+  2112: 549
+  2113: 168
+  2122: 452
+  2124: 219
+  2126: 108
+  2132: 77
+
+HUMAN-READABLE LABEL DISTRIBUTION
+  background: 2,774,262
+  ignore: 233,829
+  pedestrian_main-vru_real-object: 26,562
+  cyclist_main-vru_real-object: 18,714
+  car_other-object_real-object_sketchy: 9,485
+  pedestrian_other-object_real-object: 5,560
+  pedestrian_main-vru_type1_2nd-bounce: 2,235
+  pedestrian_main-vru_type1_3rd-bounce: 1,088
+  cyclist_main-vru_type1_2nd-bounce: 1,001
+  pedestrian_main-vru_type1_2nd-or-3rd-bounce: 615
+  pedestrian_main-vru_multi-path-reflection: 375
+  pedestrian_main-vru_type1_1st-or-2nd-bounce: 284
+  pedestrian_main-vru_type1-bounce: 250
+  cyclist_main-vru_type1_3rd-bounce: 219
+  cyclist_other-object_real-object: 202
+  cyclist_main-vru_type1_1st-or-2nd-bounce: 168
+  cyclist_main-vru_type1_2nd-or-3rd-bounce: 108
+  noise: 94
+  cyclist_main-vru_multi-path-reflection: 93
+  pedestrian_other-object_real-object_sketchy: 86
+  cyclist_main-vru_type1-or-2_2nd-bounce: 77
+  cyclist_main-vru_type1-bounce: 17
+  cyclist_main-vru_type1-or-2_2nd-bounce_sketchy: 9
+  cyclist_main-vru_multi-path-reflection_sketchy: 3
+  cyclist_main-vru_type1-bounce_sketchy: 3
+  cyclist_main-vru_type1_2nd-bounce_sketchy: 2
+  pedestrian_main-vru_type1_2nd-bounce_sketchy: 2
+  pedestrian_main-vru_type1-bounce_sketchy: 1
+  pedestrian_main-vru_type1_2nd-or-3rd-bounce_sketchy: 1
+  pedestrian_main-vru_multi-path-reflection_sketchy: 1
+
+OBJECT CLASS DISTRIBUTION (C digit)
+  class 1: 37,060
+  class 2: 20,616
+  class 3: 9,485
+
+Uncertain/sketchy annotations: 9,593
+Group annotations: 0
+
+RECORDING DETAILS
+  scenario-01_sequence-06_ped_val.h5: detections=231,734, frames=480, frame range=0-479
+  scenario-02_sequence-03_cycl_val.h5: detections=254,287, frames=442, frame range=0-441
+  scenario-03_sequence-08_ped_val.h5: detections=508,016, frames=657, frame range=0-656
+  scenario-04_sequence-04_cycl_val.h5: detections=250,324, frames=385, frame range=0-384
+  scenario-05_sequence-06_ped_val.h5: detections=596,089, frames=504, frame range=0-503
+  scenario-06_sequence-03_cycl_val.h5: detections=383,317, frames=382, frame range=0-381
+  scenario-07_sequence-07_ped_val.h5: detections=707,405, frames=697, frame range=0-696
+  scenario-15_sequence-03_cycl_val.h5: detections=144,174, frames=246, frame range=0-245
+
+===========================================================================
+SPLIT: TEST
+===========================================================================
+HDF5 files: 28
+Radar detections: 6,141,449
+Total frames across recordings: 9,093
+
+RADAR SENSOR DISTRIBUTION
+  left: 3,060,196
+  right: 3,081,253
+
+LABEL ID DISTRIBUTION
+  -3011: 13
+  -2124: 14
+  -2122: 14
+  -2112: 119
+  -2111: 5
+  -2110: 18
+  -2100: 14
+  -1124: 46
+  -1122: 34
+  -1112: 13
+  -1111: 1
+  -1110: 4
+  -1100: 43
+  -1011: 54
+  -2: 49
+  -1: 7,015
+  0: 5,944,021
+  1011: 13,240
+  1100: 525
+  1110: 36
+  1111: 86,336
+  1112: 5,252
+  1113: 20
+  1122: 4,142
+  1124: 3,476
+  1126: 1
+  2100: 562
+  2110: 12
+  2111: 54,206
+  2112: 2,732
+  2113: 122
+  2122: 2,587
+  2124: 2,878
+  2126: 18
+  2132: 35
+  3011: 13,658
+  5011: 134
+
+HUMAN-READABLE LABEL DISTRIBUTION
+  background: 5,944,021
+  pedestrian_main-vru_real-object: 86,336
+  cyclist_main-vru_real-object: 54,206
+  car_other-object_real-object: 13,658
+  pedestrian_main-vru_type1_2nd-bounce: 9,394
+  pedestrian_other-object_real-object: 8,811
+  ignore: 7,015
+  cyclist_main-vru_type1_2nd-bounce: 5,319
+  pedestrian_other-object_real-object_group: 4,429
+  pedestrian_main-vru_type1_3rd-bounce: 3,476
+  cyclist_main-vru_type1_3rd-bounce: 2,878
+  cyclist_main-vru_multi-path-reflection: 562
+  pedestrian_main-vru_multi-path-reflection: 525
+  motorcycle_other-object_real-object: 134
+  cyclist_main-vru_type1_2nd-bounce_sketchy: 133
+  cyclist_main-vru_type1_1st-or-2nd-bounce: 122
+  pedestrian_other-object_real-object_sketchy: 54
+  noise: 49
+  pedestrian_main-vru_type1_2nd-bounce_sketchy: 47
+  pedestrian_main-vru_type1_3rd-bounce_sketchy: 46
+  pedestrian_main-vru_multi-path-reflection_sketchy: 43
+  pedestrian_main-vru_type1-bounce: 36
+  cyclist_main-vru_type1-or-2_2nd-bounce: 35
+  pedestrian_main-vru_type1_1st-or-2nd-bounce: 20
+  cyclist_main-vru_type1_2nd-or-3rd-bounce: 18
+  cyclist_main-vru_type1-bounce_sketchy: 18
+  cyclist_main-vru_type1_3rd-bounce_sketchy: 14
+  cyclist_main-vru_multi-path-reflection_sketchy: 14
+  car_other-object_real-object_sketchy: 13
+  cyclist_main-vru_type1-bounce: 12
+  cyclist_main-vru_real-object_sketchy: 5
+  pedestrian_main-vru_type1-bounce_sketchy: 4
+  pedestrian_main-vru_real-object_sketchy: 1
+  pedestrian_main-vru_type1_2nd-or-3rd-bounce: 1
+
+OBJECT CLASS DISTRIBUTION (C digit)
+  class 1: 113,223
+  class 2: 63,336
+  class 3: 13,671
+  class 5: 134
+
+Uncertain/sketchy annotations: 392
+Group annotations: 4,429
+
+RECORDING DETAILS
+  scenario-11_sequence-01_cycl_test.h5: detections=253,320, frames=214, frame range=0-213
+  scenario-11_sequence-02_cycl_test.h5: detections=194,219, frames=163, frame range=0-162
+  scenario-11_sequence-03_ped_test.h5: detections=265,203, frames=222, frame range=0-221
+  scenario-14_sequence-01_cycl_test.h5: detections=196,076, frames=352, frame range=0-351
+  scenario-14_sequence-02_cycl_test.h5: detections=187,470, frames=336, frame range=0-335
+  scenario-14_sequence-05_ped_test.h5: detections=317,540, frames=582, frame range=0-581
+  scenario-14_sequence-06_ped_test.h5: detections=306,035, frames=567, frame range=0-566
+  scenario-14_sequence-07_ped_test.h5: detections=323,454, frames=598, frame range=0-597
+  scenario-17_sequence-01_cycl_test.h5: detections=142,280, frames=235, frame range=0-234
+  scenario-17_sequence-02_cycl_test.h5: detections=127,847, frames=212, frame range=0-211
+  scenario-17_sequence-03_ped_test.h5: detections=229,398, frames=384, frame range=0-383
+  scenario-17_sequence-04_ped_test.h5: detections=227,178, frames=378, frame range=0-377
+  scenario-17_sequence-05_ped_test.h5: detections=195,630, frames=324, frame range=0-323
+  scenario-18_sequence-01_cycl_test.h5: detections=152,548, frames=216, frame range=0-215
+  scenario-18_sequence-02_cycl_test.h5: detections=138,016, frames=197, frame range=0-196
+  scenario-18_sequence-03_cycl_test.h5: detections=138,624, frames=199, frame range=0-198
+  scenario-18_sequence-04_cycl_test.h5: detections=132,787, frames=190, frame range=0-189
+  scenario-18_sequence-05_ped_test.h5: detections=249,135, frames=357, frame range=0-356
+  scenario-18_sequence-06_ped_test.h5: detections=225,837, frames=327, frame range=0-326
+  scenario-18_sequence-07_ped_test.h5: detections=238,743, frames=344, frame range=0-343
+  scenario-18_sequence-08_ped_test.h5: detections=243,135, frames=350, frame range=0-349
+  scenario-19_sequence-01_cycl_test.h5: detections=166,310, frames=236, frame range=0-235
+  scenario-19_sequence-02_cycl_test.h5: detections=152,731, frames=216, frame range=0-215
+  scenario-19_sequence-03_cycl_test.h5: detections=166,367, frames=236, frame range=0-235
+  scenario-19_sequence-05_ped_test.h5: detections=270,548, frames=383, frame range=0-382
+  scenario-19_sequence-06_ped_test.h5: detections=287,145, frames=408, frame range=0-407
+  scenario-19_sequence-07_ped_test.h5: detections=296,550, frames=419, frame range=0-418
+  scenario-19_sequence-08_ped_test.h5: detections=317,323, frames=448, frame range=0-447
+
+===========================================================================
+COMBINED DATASET SUMMARY
+===========================================================================
+train: 75 files, 25,869,695 detections, 29,907 frames
+val: 8 files, 3,075,346 detections, 3,793 frames
+test: 28 files, 6,141,449 detections, 9,093 frames
+
+Audit completed.

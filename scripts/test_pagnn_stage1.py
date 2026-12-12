@@ -19,15 +19,17 @@ def main():
     dataset = RadarGhostDataset(split="train")
     sample = dataset[0]
 
-    features = sample["features"].to(device)
+    raw_features = sample["features"].to(device)
 
-    features = normalize_radar_features(features)
-
+    # Build spatial neighbours using physical x/y coordinates in metres.
     edge_index, edge_attr = build_radius_knn_graph(
-        features,
+        raw_features,
         k=16,
         radius=4.0
     )
+
+    # Normalize features only after constructing the physical-space graph.
+    features = normalize_radar_features(raw_features)
 
     model = PAGNNStage1(
         input_dim=4,
