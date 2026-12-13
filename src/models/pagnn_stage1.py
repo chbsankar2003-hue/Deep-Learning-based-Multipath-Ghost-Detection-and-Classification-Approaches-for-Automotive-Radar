@@ -211,7 +211,9 @@ def binary_classification_loss(logits, targets, valid_mask):
 
     if positives > 0:
         pos_weight = negatives / positives
-        pos_weight = torch.clamp(pos_weight, min=1.0, max=300.0)
+        # Allow weights below 1: affinity positives are the majority.
+        # This balances positive and negative affinity contributions.
+        pos_weight = torch.clamp(pos_weight, min=0.01, max=300.0)
     else:
         pos_weight = torch.tensor(
             1.0,

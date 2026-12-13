@@ -134,8 +134,8 @@ class RadarGhostDataset(Dataset):
                 real_object[i] = True
                 target_label[i] = 1
 
-                # Real-object points are negative examples for ghost detection.
-                stage1_target[i] = 0
+                # Real-object points are positive examples for Stage-1 target detection.
+                stage1_target[i] = 1
                 continue
 
             # All explicitly annotated multipath/bounce categories.
