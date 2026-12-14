@@ -6,10 +6,10 @@ import torch.nn.functional as F
 class ObjectGraphLayer(nn.Module):
     """Object-level message passing using spatial and motion relationships."""
 
-    def __init__(self, hidden_dim):
+    def __init__(self, hidden_dim, edge_dim=12):
         super().__init__()
         self.message = nn.Sequential(
-            nn.Linear(hidden_dim * 2 + 3, hidden_dim),
+            nn.Linear(hidden_dim * 2 + edge_dim, hidden_dim),
             nn.ReLU(),
             nn.Linear(hidden_dim, hidden_dim),
             nn.ReLU(),
@@ -45,7 +45,7 @@ class PAGNNStage2(nn.Module):
     Physics-aware reflector edges are a planned extension.
     """
 
-    def __init__(self, input_dim=11, hidden_dim=64, num_classes=3):
+    def __init__(self, input_dim=11, hidden_dim=64, num_classes=3, edge_dim=12):
         super().__init__()
         self.encoder = nn.Sequential(
             nn.Linear(input_dim, hidden_dim),
@@ -53,8 +53,8 @@ class PAGNNStage2(nn.Module):
             nn.Linear(hidden_dim, hidden_dim),
             nn.ReLU(),
         )
-        self.graph1 = ObjectGraphLayer(hidden_dim)
-        self.graph2 = ObjectGraphLayer(hidden_dim)
+        self.graph1 = ObjectGraphLayer(hidden_dim, edge_dim)
+        self.graph2 = ObjectGraphLayer(hidden_dim, edge_dim)
         self.classifier = nn.Sequential(
             nn.Linear(hidden_dim, hidden_dim // 2),
             nn.ReLU(),

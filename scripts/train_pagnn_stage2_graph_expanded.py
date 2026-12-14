@@ -1,19 +1,25 @@
+import sys
+
 import numpy as np
 import torch
 import torch.nn.functional as F
 
-from scipy.sparse import coo_matrix
-from scipy.sparse.csgraph import connected_components
 from sklearn.metrics import precision_recall_fscore_support, confusion_matrix
 
 from src.datasets.radar_ghost_dataset import RadarGhostDataset
 from src.graph.graph_builder import build_radius_knn_graph
 from src.models.pagnn_stage1 import PAGNNStage1, normalize_radar_features
 from src.models.pagnn_stage2 import PAGNNStage2
+from src.graph.object_graph import build_objects, EDGE_DIM
 
-SEED = 42
-TRAIN_FRAMES = 800
-VAL_FRAMES = 300
+# usage: python -m scripts.train_pagnn_stage2_graph_expanded [seed] [physics|spatial]
+SEED = int(sys.argv[1]) if len(sys.argv) > 1 else 42
+PHYSICS = not (len(sys.argv) > 2 and sys.argv[2] == "spatial")
+TAG = "physics" if PHYSICS else "spatial"
+SENSOR = (3.624, 0.0)   # midpoint of left/right radar origins, validated residual 0.000 m
+EXTRA_TOL = 1.0       # half the 1.316 m radar baseline plus margin
+TRAIN_FRAMES = 3000
+VAL_FRAMES = 1000
 TARGET_THRESHOLD = 0.91
 AFFINITY_THRESHOLD = 0.40
 MAX_OBJECT_DISTANCE = 35.0
@@ -37,142 +43,31 @@ stage1 = PAGNNStage1(4, ckpt["hidden_dim"]).to(device)
 stage1.load_state_dict(ckpt["model_state_dict"])
 stage1.eval()
 
-def make_object_graph(sample):
-    raw = sample["features"].to(device, dtype=torch.float32)
-    labels = sample["labels"]["target_label"].cpu().numpy()
+COVER = {0: [0, 0], 1: [0, 0], 2: [0, 0]}   # class -> [objects with a forward reflection edge, all objects]
 
+
+def make_object_graph(sample):
+    """Stage-1 inference -> clusters -> objects + spatial AND reflection edges (src/graph/object_graph.py)."""
+    raw = sample["features"].to(device, dtype=torch.float32)
     with torch.no_grad():
         edges, _ = build_radius_knn_graph(raw, k=16, radius=4.0)
         out = stage1(normalize_radar_features(raw), edges)
-        target_prob = torch.sigmoid(out["target_logits"]).cpu().numpy()
-        affinity_prob = torch.sigmoid(out["affinity_logits"]).cpu().numpy()
-
-    predicted = target_prob >= TARGET_THRESHOLD
-    indices = np.flatnonzero(predicted)
-
-    if len(indices) == 0:
-        return None
-
-    mapping = np.full(len(labels), -1, dtype=np.int64)
-    mapping[indices] = np.arange(len(indices))
-
-    src = edges[0].cpu().numpy()
-    dst = edges[1].cpu().numpy()
-    keep = predicted[src] & predicted[dst] & (
-        affinity_prob >= AFFINITY_THRESHOLD
+        tp = torch.sigmoid(out["target_logits"]).cpu().numpy()
+        ap = torch.sigmoid(out["affinity_logits"]).cpu().numpy()
+    o = build_objects(
+        raw.cpu().numpy(), sample["labels"]["target_label"].cpu().numpy(), edges.cpu().numpy(), tp, ap,
+        TARGET_THRESHOLD, AFFINITY_THRESHOLD, min_purity=0.60, physics=PHYSICS, sensor=SENSOR, extra_tol=EXTRA_TOL,
     )
-
-    a = mapping[src[keep]]
-    b = mapping[dst[keep]]
-    n = len(indices)
-
-    adjacency = coo_matrix(
-        (np.ones(2 * len(a)),
-         (np.concatenate([a, b]), np.concatenate([b, a]))),
-        shape=(n, n),
-    ).tocsr()
-
-    _, cluster_ids = connected_components(
-        adjacency, directed=False, return_labels=True
-    )
-
-    features = raw.cpu().numpy()
-    object_features = []
-    object_labels = []
-    object_purities = []
-
-    for cluster in np.unique(cluster_ids):
-        members = indices[cluster_ids == cluster]
-        pts = features[members]
-        member_labels = labels[members]
-        member_labels = member_labels[member_labels >= 0]
-
-        if len(member_labels) == 0:
-            continue
-
-        counts = np.bincount(member_labels.astype(np.int64), minlength=3)
-        label = int(np.argmax(counts))
-        purity = float(counts[label] / counts.sum())
-
-        # Object feature vector: 11 dimensions.
-        x = pts[:, 0]
-        y = pts[:, 1]
-        vr = pts[:, 2]
-        amp = np.log1p(np.maximum(pts[:, 3], 0))
-
-        obj = [
-            np.mean(x) / 80.0,
-            np.mean(y) / 80.0,
-            np.std(x) / 20.0,
-            np.std(y) / 20.0,
-            np.mean(vr) / 45.0,
-            np.std(vr) / 20.0,
-            np.mean(amp) / 20.0,
-            np.std(amp) / 5.0,
-            np.log1p(len(members)) / 5.0,
-            (np.max(x) - np.min(x)) / 20.0,
-            (np.max(y) - np.min(y)) / 20.0,
-        ]
-
-        object_features.append(obj)
-        object_labels.append(label)
-        object_purities.append(purity)
-
-    if not object_features:
+    if o is None:
         return None
-
-    # Discard highly mixed clusters during this first prototype.
-    keep = np.asarray(object_purities) >= 0.60
-    X = np.asarray(object_features, dtype=np.float32)[keep]
-    Y = np.asarray(object_labels, dtype=np.int64)[keep]
-
-    if len(X) == 0:
-        return None
-
-    # Spatial object graph: connect up to K nearest objects within 35 m.
-    positions = X[:, :2] * 80.0
-    velocities = X[:, 4] * 45.0
-    edge_src, edge_dst, edge_features = [], [], []
-
-    if len(X) > 1:
-        distances = np.linalg.norm(
-            positions[:, None, :] - positions[None, :, :], axis=2
-        )
-
-        for i in range(len(X)):
-            neighbours = np.argsort(distances[i])
-            neighbours = [
-                j for j in neighbours
-                if j != i and distances[i, j] <= MAX_OBJECT_DISTANCE
-            ][:OBJECT_K]
-
-            for j in neighbours:
-                dx, dy = positions[j] - positions[i]
-                dv = velocities[j] - velocities[i]
-                edge_src.append(j)
-                edge_dst.append(i)
-                edge_features.append([
-                    dx / MAX_OBJECT_DISTANCE,
-                    dy / MAX_OBJECT_DISTANCE,
-                    dv / 45.0,
-                ])
-
-    if edge_src:
-        edge_index = torch.tensor(
-            [edge_src, edge_dst], dtype=torch.long, device=device
-        )
-        edge_attr = torch.tensor(
-            edge_features, dtype=torch.float32, device=device
-        )
-    else:
-        edge_index = torch.empty((2, 0), dtype=torch.long, device=device)
-        edge_attr = torch.empty((0, 3), dtype=torch.float32, device=device)
-
+    for y, f in zip(o["Y"], o["fwd_in"]):
+        COVER[int(y)][0] += int(f > 0)
+        COVER[int(y)][1] += 1
     return (
-        torch.tensor(X, dtype=torch.float32, device=device),
-        torch.tensor(Y, dtype=torch.long, device=device),
-        edge_index,
-        edge_attr,
+        torch.tensor(o["X"], device=device),
+        torch.tensor(o["Y"], device=device),
+        torch.tensor(o["edge_index"], device=device),
+        torch.tensor(o["edge_attr"], device=device),
     )
 
 
@@ -201,6 +96,11 @@ def prepare_split(split, count, seed):
 train_graphs = prepare_split("train", TRAIN_FRAMES, SEED)
 val_graphs = prepare_split("val", VAL_FRAMES, SEED + 1)
 
+print("\nPHYSICS CHECK - share of objects receiving a FORWARD reflection edge (ghost should be >> real):")
+for name, c in zip(["background", "real", "ghost"], [0, 1, 2]):
+    k, n_ = COVER[c]
+    print(f"  {name:10s} {k:5d}/{n_:5d} = {k / max(n_, 1):.3f}")
+
 if not train_graphs or not val_graphs:
     raise RuntimeError("No usable train or validation object graphs.")
 
@@ -210,7 +110,7 @@ weights = counts.sum() / (3.0 * counts.clamp(min=1))
 weights = weights / weights.mean()
 print("Class weights:", weights.tolist())
 
-model = PAGNNStage2(input_dim=11, hidden_dim=64).to(device)
+model = PAGNNStage2(input_dim=11, hidden_dim=64, edge_dim=EDGE_DIM).to(device)
 optimizer = torch.optim.Adam(model.parameters(), lr=LR, weight_decay=1e-4)
 
 best_f1 = -1.0
@@ -267,6 +167,8 @@ for epoch in range(1, EPOCHS + 1):
             {
                 "model_state_dict": model.state_dict(),
                 "input_dim": 11,
+                "edge_dim": EDGE_DIM,
+                "physics": PHYSICS,
                 "hidden_dim": 64,
                 "target_threshold": TARGET_THRESHOLD,
                 "affinity_threshold": AFFINITY_THRESHOLD,
@@ -275,15 +177,15 @@ for epoch in range(1, EPOCHS + 1):
                 "class_f1": f1,
                 "seed": SEED,
             },
-            "outputs/pagnn_stage2_spatial_expanded_best.pth",
+            f"outputs/pagnn_stage2_{TAG}_seed{SEED}_best.pth",
         )
         np.save(
-            "outputs/pagnn_stage2_spatial_expanded_validation_confusion.npy",
+            f"outputs/pagnn_stage2_{TAG}_seed{SEED}_val_confusion.npy",
             confusion_matrix(all_true, all_pred, labels=[0, 1, 2]),
         )
 
 print("\n========== STAGE 2 SUMMARY ==========")
 print("Best epoch:", best_epoch)
 print("Best validation macro F1:", round(best_f1, 4))
-print("Saved: outputs/pagnn_stage2_spatial_expanded_best.pth")
-print("This is an object-level spatial graph prototype, not full physics-aware PAGNN.")
+print(f"Saved: outputs/pagnn_stage2_{TAG}_seed{SEED}_best.pth")
+print("Mode:", TAG, "| object-level DEVELOPMENT metric (purity-filtered, same val used for epoch choice).")

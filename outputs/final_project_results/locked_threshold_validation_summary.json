@@ -1,0 +1,51 @@
+{
+  "evaluation": "validation_threshold_selection",
+  "split": "val",
+  "target_threshold": 0.94,
+  "affinity_threshold": 0.5,
+  "stage2_seeds": [
+    42,
+    43,
+    44
+  ],
+  "per_seed": [
+    {
+      "seed": 42,
+      "ghost_precision": 0.7794491111545224,
+      "ghost_recall": 0.6110260336906586,
+      "ghost_f1": 0.6850373422611382,
+      "macro_f1": 0.857917924346828,
+      "latency_ms_per_frame": 22.08213121142745
+    },
+    {
+      "seed": 43,
+      "ghost_precision": 0.8005756578947368,
+      "ghost_recall": 0.5963246554364472,
+      "ghost_f1": 0.6835176408636123,
+      "macro_f1": 0.8575583025459445,
+      "latency_ms_per_frame": 22.733950236230474
+    },
+    {
+      "seed": 44,
+      "ghost_precision": 0.7636119631901841,
+      "ghost_recall": 0.6099540581929556,
+      "ghost_f1": 0.6781883194278904,
+      "macro_f1": 0.8556597828728821,
+      "latency_ms_per_frame": 22.46406637042029
+    }
+  ],
+  "mean": {
+    "ghost_precision": 0.7812122440798145,
+    "ghost_recall": 0.6057682491066871,
+    "ghost_f1": 0.682247767517547,
+    "macro_f1": 0.8570453365885515,
+    "latency_ms_per_frame": 22.4267159393594
+  },
+  "std_population": {
+    "ghost_precision": 0.015141777963348771,
+    "ghost_recall": 0.006691954319597296,
+    "ghost_f1": 0.002936745611372447,
+    "macro_f1": 0.0009906736038916943,
+    "latency_ms_per_frame": 0.2674114199744371
+  }
+}

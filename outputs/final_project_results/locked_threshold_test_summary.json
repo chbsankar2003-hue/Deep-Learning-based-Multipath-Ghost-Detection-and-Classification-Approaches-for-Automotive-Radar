@@ -1,0 +1,52 @@
+{
+  "evaluation": "final_locked_test",
+  "split": "test",
+  "target_threshold": 0.94,
+  "affinity_threshold": 0.5,
+  "stage1_checkpoint": "outputs/pagnn_stage1_v2_1000frames/best_model.pth",
+  "stage2_seeds": [
+    42,
+    43,
+    44
+  ],
+  "per_seed": [
+    {
+      "seed": 42,
+      "ghost_precision": 0.546388570420672,
+      "ghost_recall": 0.5532190374140549,
+      "ghost_f1": 0.5497825894045613,
+      "macro_f1": 0.8089493870683282,
+      "latency_ms_per_frame": 25.149056680619918
+    },
+    {
+      "seed": 43,
+      "ghost_precision": 0.6240655037379851,
+      "ghost_recall": 0.5478614161978748,
+      "ghost_f1": 0.5834858895413804,
+      "macro_f1": 0.825811774814588,
+      "latency_ms_per_frame": 25.4818051597758
+    },
+    {
+      "seed": 44,
+      "ghost_precision": 0.5679402722880984,
+      "ghost_recall": 0.5773729797303331,
+      "ghost_f1": 0.5726177825008857,
+      "macro_f1": 0.8188610301266007,
+      "latency_ms_per_frame": 25.7754453833682
+    }
+  ],
+  "mean": {
+    "ghost_precision": 0.5794647821489185,
+    "ghost_recall": 0.5594844777807543,
+    "ghost_f1": 0.5686287538156091,
+    "macro_f1": 0.8178740640031723,
+    "latency_ms_per_frame": 25.46876907458797
+  },
+  "std_population": {
+    "ghost_precision": 0.03274179019789725,
+    "ghost_recall": 0.01283679354496494,
+    "ghost_f1": 0.014045458872700865,
+    "macro_f1": 0.006919325917211866,
+    "latency_ms_per_frame": 0.2558882000281079
+  }
+}
