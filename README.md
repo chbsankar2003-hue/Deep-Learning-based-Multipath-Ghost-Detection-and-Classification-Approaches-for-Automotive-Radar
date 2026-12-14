@@ -43,13 +43,18 @@ Record the exact Python, PyTorch, CUDA runtime, NVIDIA driver, spconv, OpenPCDet
 
 ## Current status
 
-- [ ] Confirm dataset permission and document the supplied dataset layout.
-- [ ] Verify the lab OpenPCDet/PyTorch/CUDA installation.
-- [ ] Run an existing OpenPCDet PointPillars training smoke test on VoD.
-- [ ] Implement dataset inspection and loaders.
-- [ ] Reproduce PAGNN on Radar Ghost Dataset.
-- [ ] Adapt and evaluate on VoD.
-
+- [x] Dataset inspection and split handling for Radar Ghost Dataset.
+- [x] Stage 1 point-level target and affinity model.
+- [x] Stage 2 physics-aware object graph model.
+- [x] Three Stage 2 training seeds.
+- [x] Spatial baseline and physics-aware model comparison.
+- [x] Validation-only operating threshold selection.
+- [x] Locked three-seed test evaluation.
+- [x] VoD temporal radar loader and split-leakage audit.
+- [x] VoD calibration, object association and reflector-candidate pipeline.
+- [x] Final experimental metrics and repository updates.
+- [ ] Complete IEEE-format project report.
+- [ ] Complete final project presentation.
 
 ## Final implementation and experimental results
 
