@@ -5,6 +5,7 @@ import argparse
 import inspect
 import json
 import time
+import os
 from pathlib import Path
 
 import numpy as np
@@ -25,7 +26,8 @@ from src.graph.pagnn_paper_graph import build_frame_paper_graph
 from src.geometry.pagnn_preprocessing import prepare_pagnn_frame
 
 
-ROOT = Path("outputs/pagnn_paper_corrected")
+ROOT = Path(os.environ.get("PAGNN_ROOT", "outputs/pagnn_paper_corrected"))
+SEED = int(os.environ.get("PAGNN_SEED", "42"))
 STAGE1_CKPT = ROOT / "stage1" / "best_model.pth"
 CACHE_ROOT = ROOT / "stage2_cache"
 STAGE2_ROOT = ROOT / "stage2"
@@ -346,6 +348,9 @@ def calculate_metrics(y, p, threshold=0.5):
 
 
 def train(epochs=20, lr=1e-3):
+    torch.manual_seed(SEED)
+    np.random.seed(SEED)
+    print(f"Stage 2 random seed: {SEED}", flush=True)
     train_records = valid_records(load_records("train"))
     val_records = valid_records(load_records("val"))
 
@@ -424,7 +429,7 @@ def train(epochs=20, lr=1e-3):
                     "validation_metrics": metrics,
                     "feature_mean": mean,
                     "feature_std": std,
-                    "args": {"epochs": epochs, "lr": lr},
+                    "args": {"epochs": epochs, "lr": lr, "seed": SEED, "root": str(ROOT)},
                 },
                 STAGE2_ROOT / "best_model.pth",
             )
