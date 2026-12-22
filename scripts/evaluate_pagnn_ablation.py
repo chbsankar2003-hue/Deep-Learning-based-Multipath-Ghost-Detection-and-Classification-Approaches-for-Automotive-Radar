@@ -1,5 +1,6 @@
 import json
 from pathlib import Path
+import argparse
 
 import numpy as np
 import torch
@@ -140,14 +141,24 @@ def metrics(y, p, threshold):
 
 
 def main():
-    print("Loading Stage 2 checkpoint and cached graphs...", flush=True)
+    global ROOT, CACHE, OUT
+    parser = argparse.ArgumentParser(description="PAGNN inference-time ablation")
+    parser.add_argument("--root", type=Path, default=ROOT)
+    args = parser.parse_args()
+    ROOT = args.root
+    CACHE = ROOT / "stage2_cache"
+    OUT = ROOT / "stage2" / "inference_ablation.json"
+
+    print(f"Loading Stage 2 checkpoint and cached graphs from {ROOT}...", flush=True)
     model = load_model()
 
-    scaler = torch.load(
-        ROOT / "stage2" / "feature_scaler.pt",
+    # Feature statistics are stored in the Stage 2 checkpoint.
+    checkpoint_for_scaler = torch.load(
+        ROOT / "stage2" / "best_model.pth",
         map_location="cpu", weights_only=False
     )
-    mean, std = scaler["mean"].float(), scaler["std"].float()
+    mean = checkpoint_for_scaler["feature_mean"].float()
+    std = checkpoint_for_scaler["feature_std"].float()
 
     val_records = load_records("val")
     test_records = load_records("test")
