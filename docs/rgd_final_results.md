@@ -1,67 +1,77 @@
-# Radar Ghost Dataset — Final Results
+# Radar Ghost Dataset — Three-Seed Final Results
 
 ## Experiment configuration
 
 - Model: paper-aligned PAGNN implementation.
-- Dataset: Radar Ghost Dataset.
-- Seed: 42.
-- Stage 1: 20-epoch full training run.
-- Stage 2: trained on cached object graphs.
-- Threshold: selected using validation ghost F1 only.
-- Evaluation unit: object clusters.
+- Dataset: Radar Ghost Dataset (RGD).
+- Random seeds: 42, 43, 44.
+- Stage 1: 20 epochs; Adam optimizer; learning rate 1e-3.
+- Stage 1 checkpoint selection: minimum validation loss.
+- Stage 2: 20 epochs; Adam optimizer; learning rate 1e-3.
+- Stage 2 checkpoint selection: highest validation ghost average precision (AP).
+- Stage 1 is frozen during Stage 2 training.
+- Evaluation unit: object clusters; binary real-object versus ghost classification.
+- Each seed's decision threshold is selected by validation ghost F1 and frozen before test evaluation.
 
 ## Dataset and training
 
-- Stage 1 training frames per epoch: 29,907
-- Stage 1 validation frames: 3,793
-- Stage 1 total training time: 36.24 hours
-- Best Stage 1 validation-loss epoch: 15
-- Stage 2 parameters: 36,322
+| Split | Frames |
+|---|---:|
+| Train | 29,907 |
+| Validation | 3,793 |
+| Test | 9,093 |
 
-## Validation results
+The Stage 1 training script selects its checkpoint using validation loss. For seed 42, the recorded best validation-loss epoch was 15. Stage 2 uses validation ghost AP for checkpoint selection. This distinction is retained here for methodological transparency.
 
-- Objects: 3,941
-- Ghost precision: 0.9002
-- Ghost recall: 0.6041
-- Ghost F1: 0.7230
-- Macro F1: 0.7964
-- Ghost AP: 0.7688
+## Three-seed held-out test results
 
-## Held-out test results
+| Metric | Mean ± sample standard deviation |
+|---|---:|
+| Ghost precision | 0.8942 ± 0.0292 |
+| Ghost recall | 0.5377 ± 0.0044 |
+| Ghost F1 | 0.6715 ± 0.0103 |
+| Macro F1 | 0.7685 ± 0.0073 |
+| Accuracy | 0.8092 ± 0.0065 |
+| Ghost AP | 0.7115 ± 0.0122 |
 
-- Objects: 13,445
-- Ghost precision: 0.8697
-- Ghost recall: 0.5391
-- Ghost F1: 0.6656
-- Macro F1: 0.7630
-- Accuracy: 0.8030
-- Ghost AP: 0.7039
-- Frozen threshold: 0.641591
+The standard deviations are across the three independent seeds; they are not confidence intervals.
+
+## Per-seed test results
+
+| Seed | Test objects | Frozen threshold | Ghost precision | Ghost recall | Ghost F1 | Macro F1 | Ghost AP |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 42 | 13445 | 0.6416 | 0.8697 | 0.5391 | 0.6656 | 0.7630 | 0.7039 |
+| 43 | 13569 | 0.6892 | 0.8864 | 0.5328 | 0.6655 | 0.7658 | 0.7050 |
+| 44 | 13950 | 0.7395 | 0.9264 | 0.5413 | 0.6834 | 0.7768 | 0.7256 |
+
+The number of evaluated object clusters differs between seeds because Stage 1 produces seed-dependent point predictions and object clusters.
 
 ## Test performance by range
 
+The following values are the mean ± sample standard deviation across seeds. Each seed uses its own validation-selected threshold. Object counts are also summarised across seeds.
+
 | Range | Objects | Ghost precision | Ghost recall | Ghost F1 | Ghost AP |
 |---|---:|---:|---:|---:|---:|
-| 0-10m | 2317 | 0.9036 | 0.8065 | 0.8523 | 0.8231 |
-| 10-20m | 5264 | 0.9546 | 0.6120 | 0.7458 | 0.8121 |
-| 20-30m | 4576 | 0.7871 | 0.4793 | 0.5958 | 0.6902 |
-| 30-40m | 1240 | 0.7725 | 0.3937 | 0.5216 | 0.5424 |
-| 40-50m | 48 | 1.0000 | 0.1000 | 0.1818 | 0.2915 |
-| 50-infm | 0 | — | — | — | — |
+| 0-10m | 2325.3333 ± 11.1505 | 0.9186 ± 0.0199 | 0.7664 ± 0.0441 | 0.8348 ± 0.0186 | 0.7763 ± 0.0500 |
+| 10-20m | 5266.6667 ± 77.0346 | 0.9625 ± 0.0075 | 0.6063 ± 0.0061 | 0.7440 ± 0.0025 | 0.8104 ± 0.0020 |
+| 20-30m | 4628.0000 ± 79.8999 | 0.8284 ± 0.0519 | 0.4835 ± 0.0192 | 0.6105 ± 0.0283 | 0.7083 ± 0.0211 |
+| 30-40m | 1316.0000 ± 71.1407 | 0.8142 ± 0.0515 | 0.4042 ± 0.0337 | 0.5389 ± 0.0260 | 0.5610 ± 0.0236 |
+| 40-50m | 109.6667 ± 56.5184 | 1.0000 ± 0.0000 | 0.1028 ± 0.0210 | 0.1860 ± 0.0344 | 0.2859 ± 0.1009 |
+| 50m+ | 9.0000 ± 10.1489 | 0.0000 ± 0.0000 | 0.0000 ± 0.0000 | 0.0000 ± 0.0000 | — |
 
-## Annotation category audit
+Range-level results show reduced ghost recall at longer distances. Ranges with very few objects, or no positive ghost examples, should be interpreted cautiously; AP is undefined when a range contains no positive examples.
 
-The accompanying JSON contains the observed human-readable labels, raw label IDs, encoded bounce fields, sensors, and mirror metadata from the test split. These are annotation distributions, not category-wise model scores. Physical meanings must be confirmed against the dataset annotation specification before reporting reflection-type performance.
+## Interpretation and limitations
 
-## Limitations and interpretation
-
-- This is a single-seed result.
-- This is an object-cluster-level binary real/ghost evaluation.
-- The metrics must not be presented as a directly comparable reproduction of the published PAGNN results without protocol alignment.
-- Stage 2 timing is graph-forward timing, not complete radar-frame latency.
+- These are object-cluster-level binary classification metrics, not point-level metrics.
+- The results should not be presented as directly comparable to published PAGNN numbers unless the object matching, split, and evaluation protocols are aligned.
+- The dataset's sequence-disjoint split is retained to avoid frame-level leakage.
+- Stage 1 checkpoint selection uses validation loss; Stage 2 checkpoint selection uses validation ghost AP. This is a documented difference in the implemented selection procedure.
+- Previously measured Stage 2 graph-forward timing is not complete radar-frame latency. End-to-end timing must include preprocessing, reflector extraction, graph construction, Stage 1 inference, clustering, and Stage 2 inference.
 - The current occlusion feature is approximate.
-- Standard VoD labels are not a substitute for verified multipath labels.
+- Standard VoD 3D object labels are not verified multipath/ghost labels and are not used as a substitute for the pending annotated VoD multipath labels.
+- Reflection-type/category performance should only be reported after the encoded label fields have been validated against the dataset annotation specification.
 
 ## Reproducibility
 
-The model checkpoints, cached graphs, validation/test predictions, and detailed JSON results are retained under `outputs/pagnn_paper_corrected/`.
+The three-seed summary and per-seed metrics are retained under `outputs/rgd_multiseed_final/`. Seed-specific checkpoints, cached graphs, and validation/test predictions remain in their experiment output directories.
