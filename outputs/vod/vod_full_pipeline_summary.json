@@ -1,0 +1,185 @@
+{
+  "train": {
+    "frames_in_split": 4085,
+    "temporal_scan_provenance_verified": false,
+    "temporal_split_filter_applied": false,
+    "frames_processed": 4085,
+    "radar_points_before_filter": 6981657,
+    "radar_points_after_filter": 6981657,
+    "temporal_points_removed_by_filter": 0,
+    "missing_calibration_files": 0,
+    "annotation_objects": 59099,
+    "objects_with_radar_support": 46745,
+    "object_support_rate": 0.790960929964974,
+    "object_classes": {
+      "Car": {
+        "objects": 11682,
+        "objects_with_radar_support": 8185,
+        "support_rate": 0.7006505735319295
+      },
+      "Cyclist": {
+        "objects": 5812,
+        "objects_with_radar_support": 5293,
+        "support_rate": 0.9107019958706125
+      },
+      "DontCare": {
+        "objects": 92,
+        "objects_with_radar_support": 0,
+        "support_rate": 0.0
+      },
+      "Pedestrian": {
+        "objects": 13937,
+        "objects_with_radar_support": 11305,
+        "support_rate": 0.8111501757910597
+      },
+      "bicycle": {
+        "objects": 11161,
+        "objects_with_radar_support": 8722,
+        "support_rate": 0.781471194337425
+      },
+      "bicycle_rack": {
+        "objects": 5554,
+        "objects_with_radar_support": 4261,
+        "support_rate": 0.7671948145480735
+      },
+      "human_depiction": {
+        "objects": 370,
+        "objects_with_radar_support": 114,
+        "support_rate": 0.3081081081081081
+      },
+      "moped_scooter": {
+        "objects": 2830,
+        "objects_with_radar_support": 2384,
+        "support_rate": 0.8424028268551237
+      },
+      "motor": {
+        "objects": 133,
+        "objects_with_radar_support": 117,
+        "support_rate": 0.8796992481203008
+      },
+      "ride_other": {
+        "objects": 758,
+        "objects_with_radar_support": 584,
+        "support_rate": 0.7704485488126649
+      },
+      "ride_uncertain": {
+        "objects": 61,
+        "objects_with_radar_support": 58,
+        "support_rate": 0.9508196721311475
+      },
+      "rider": {
+        "objects": 6532,
+        "objects_with_radar_support": 5558,
+        "support_rate": 0.8508879363135333
+      },
+      "truck": {
+        "objects": 107,
+        "objects_with_radar_support": 94,
+        "support_rate": 0.8785046728971962
+      },
+      "vehicle_other": {
+        "objects": 70,
+        "objects_with_radar_support": 70,
+        "support_rate": 1.0
+      }
+    },
+    "static_strong_candidate_points": 1544737,
+    "linear_reflector_candidates": 4200,
+    "persistent_linear_candidates": 1671,
+    "line_support_by_temporal_offset": {
+      "0": 1424,
+      "-2": 1490,
+      "-1": 1456,
+      "-3": 1446,
+      "-4": 1495
+    },
+    "processing_seconds": 159.4567632675171,
+    "frames_per_second": 25.618229771456516,
+    "frame_errors": [],
+    "total_frame_errors": 0
+  },
+  "val": {
+    "frames_in_split": 1054,
+    "temporal_scan_provenance_verified": false,
+    "temporal_split_filter_applied": false,
+    "frames_processed": 1054,
+    "radar_points_before_filter": 2107417,
+    "radar_points_after_filter": 2107417,
+    "temporal_points_removed_by_filter": 0,
+    "missing_calibration_files": 0,
+    "annotation_objects": 14786,
+    "objects_with_radar_support": 12617,
+    "object_support_rate": 0.853307182469904,
+    "object_classes": {
+      "Car": {
+        "objects": 3926,
+        "objects_with_radar_support": 3061,
+        "support_rate": 0.7796739684156903
+      },
+      "Cyclist": {
+        "objects": 873,
+        "objects_with_radar_support": 797,
+        "support_rate": 0.9129438717067583
+      },
+      "Pedestrian": {
+        "objects": 2206,
+        "objects_with_radar_support": 1839,
+        "support_rate": 0.8336355394378967
+      },
+      "bicycle": {
+        "objects": 2635,
+        "objects_with_radar_support": 2222,
+        "support_rate": 0.8432637571157495
+      },
+      "bicycle_rack": {
+        "objects": 2225,
+        "objects_with_radar_support": 2122,
+        "support_rate": 0.9537078651685393
+      },
+      "moped_scooter": {
+        "objects": 527,
+        "objects_with_radar_support": 450,
+        "support_rate": 0.8538899430740038
+      },
+      "motor": {
+        "objects": 388,
+        "objects_with_radar_support": 370,
+        "support_rate": 0.9536082474226805
+      },
+      "ride_other": {
+        "objects": 255,
+        "objects_with_radar_support": 237,
+        "support_rate": 0.9294117647058824
+      },
+      "rider": {
+        "objects": 1447,
+        "objects_with_radar_support": 1215,
+        "support_rate": 0.8396682791983414
+      },
+      "truck": {
+        "objects": 84,
+        "objects_with_radar_support": 84,
+        "support_rate": 1.0
+      },
+      "vehicle_other": {
+        "objects": 220,
+        "objects_with_radar_support": 220,
+        "support_rate": 1.0
+      }
+    },
+    "static_strong_candidate_points": 466918,
+    "linear_reflector_candidates": 578,
+    "persistent_linear_candidates": 159,
+    "line_support_by_temporal_offset": {
+      "-1": 170,
+      "-2": 160,
+      "0": 154,
+      "-3": 158,
+      "-4": 187
+    },
+    "processing_seconds": 43.54983639717102,
+    "frames_per_second": 24.202157509562248,
+    "frame_errors": [],
+    "total_frame_errors": 0
+  }
+}

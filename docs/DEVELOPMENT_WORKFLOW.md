@@ -1,62 +1,51 @@
-# Development workflow: home laptop and university lab PC
+# Development workflow: personal laptop
 
-## Source of truth
+## Development environment
 
-GitHub is the source of truth for project code, configuration, documentation, and small reproducible scripts. Keep the 21 GB university dataset on the lab PC (and any institution-approved storage only). Never add dataset files, derived point clouds, labels, checkpoints, or private credentials to Git.
+The current development machine is the personal Ubuntu laptop.
 
-## Home laptop
+- Project repository: local Git working copy.
+- Python environment: project `.venv`.
+- VoD public dataset: `~/Downloads/view_of_delft_PUBLIC`.
+- Radar Ghost Dataset: stored separately from the Git repository.
+- Training outputs, checkpoints and generated datasets: local-only.
 
-1. Clone the project repository.
-2. Create/edit Python source, tests, YAML configs, documentation, and small synthetic test fixtures.
-3. Run CPU-only unit tests and static checks where possible.
-4. Review `git status` and `git diff`.
-5. Commit and push.
+The project can be developed and validated locally. Do not assume that
+the laptop and university lab PC have identical environments.
 
-The home laptop does not need the university dataset or a CUDA installation for code authoring. If it has a compatible NVIDIA GPU, a separate local environment can be considered after checking its hardware.
+## Source control and data policy
 
-## Lab PC
+Keep source code, tests, configuration, documentation and permitted small
+result summaries in Git.
 
-1. Pull the latest project changes.
-2. Activate the already-working lab Conda environment.
-3. Keep the modified VoD dataset at its existing lab storage path.
-4. Run data inspection and a small smoke test first.
-5. Train and validate on the lab GPU.
-6. Save logs/checkpoints outside the Git repository; commit only scripts, configs, and concise result summaries that are allowed to be shared.
+Never commit:
+- Raw or processed datasets.
+- Dataset-provided labels or manager-provided annotations.
+- Credentials or private access information.
+- Large training checkpoints or generated point clouds.
 
-## Before switching machines
+The dataset must remain outside the repository. Confirm dataset-use and
+publication permissions with the supervisor. Ask before making project
+code or derived results public because the assignment states that rights
+to collected project data and duties pass to the chair.
 
-On the machine where you worked:
+## Current local workflow
 
-```bash
-git status
-git add README.md .gitignore docs src configs scripts tests
-git diff --cached
-git commit -m "Describe the work"
-git push
-```
-
-On the other machine:
+Activate the project environment:
 
 ```bash
-git pull --ff-only
-git status
+cd ~/Documents/Deep-Learning-based-Multipath-Ghost-Detection-and-Classification-Approaches-for-Automotive-Radar
+source .venv/bin/activate
 ```
 
-If Git reports local changes or a conflict, stop and inspect before using reset, clean, or force-push. Never use `git push --force` as a routine sync method.
+Run tests before committing changes:
 
-## Dataset and permission
+```bash
+PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python -m pytest -q
+```
 
-The assignment says the modified VoD split supplied by the supervisor should be used, and the official dataset authors' permission is still required. Confirm/retain the required permission before research use. The dataset must not be uploaded to this repository. Ask the supervisor before making project code or derived results public because the assignment states that rights to collected project data and duties pass to the chair, which is authorized to use results and software.
+Run the VoD data and geometry preparation pipeline (train and validation splits only):
 
-## Reproducibility
-
-For every experiment, record:
-- Git commit hash
-- Dataset version/path identifier (not private download credentials)
-- Split definition and random seed
-- Python, PyTorch, CUDA runtime, NVIDIA driver, spconv and OpenPCDet versions
-- GPU model
-- Configuration and command
-- Metrics, runtime, and output location
-
-Do not tune hyperparameters on the test split. The assignment requires three random seeds and validation-only hyperparameter selection.
+```bash
+PYTHONPATH=. python scripts/run_vod_pipeline.py
+```

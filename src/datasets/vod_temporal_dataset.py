@@ -1,19 +1,25 @@
 """
-Leakage-safe temporal loader for View-of-Delft radar_5frames.
+View-of-Delft radar_5frames loader.
 
-Seven radar features:
+Radar features:
     x, y, z, RCS, radial_velocity, compensated_velocity, time
 
-The time feature contains integer scan offsets:
-    0  = current frame
-   -1  = previous frame
-   -2  = two frames earlier
-   -3  = three frames earlier
-   -4  = four frames earlier
+The time feature is a radar-scan offset:
+     0 = latest radar scan
+    -1 = previous radar scan
+    -2 = two radar scans earlier
+    -3 = three radar scans earlier
+    -4 = four radar scans earlier
 
-Important:
-A temporal point is retained only if its source frame belongs
-to the same train/val/test split as the current frame.
+IMPORTANT:
+The public dataset files inspected so far do not provide a verified
+mapping from these radar scan offsets to synchronized dataset frame IDs.
+
+Consequently, this loader preserves all supplied temporal points and
+does NOT claim to perform cross-split leakage filtering.
+
+A verified scan-to-frame/sequence mapping is required before such
+filtering can be implemented correctly.
 """
 
 from pathlib import Path
@@ -41,15 +47,21 @@ class VoDTemporalDataset(Dataset):
         self,
         dataset_root,
         split="train",
-        leakage_safe=True,
+        leakage_safe=False,
     ):
         self.root = Path(dataset_root)
         self.training = self.root / "training"
         self.split = split
-        self.leakage_safe = leakage_safe
 
         if split not in ("train", "val", "test"):
             raise ValueError(f"Unknown split: {split}")
+
+        if leakage_safe:
+            raise NotImplementedError(
+                "Verified VoD radar-scan-to-frame provenance is not "
+                "available. Cross-split temporal filtering cannot "
+                "currently be guaranteed."
+            )
 
         split_file = self.root / "ImageSets" / f"{split}.txt"
 
@@ -57,16 +69,12 @@ class VoDTemporalDataset(Dataset):
             raise FileNotFoundError(split_file)
 
         self.frame_ids = [
-            x.strip()
-            for x in split_file.read_text().splitlines()
-            if x.strip()
+            line.strip()
+            for line in split_file.read_text().splitlines()
+            if line.strip()
         ]
 
-        self.split_ids = set(self.frame_ids)
-
-        # The source scan corresponding to each temporal offset
-        # must also belong to this split.
-        self.allowed_source_ids = self.split_ids
+        self.temporal_provenance_verified = False
 
     def __len__(self):
         return len(self.frame_ids)
@@ -84,50 +92,26 @@ class VoDTemporalDataset(Dataset):
 
         if data.size % 7:
             raise ValueError(
-                f"Invalid seven-feature radar file: {path}, "
+                f"Invalid seven-feature radar file: {path}; "
                 f"number of values={data.size}"
             )
 
         return data.reshape(-1, 7)
 
-    def filter_temporal_leakage(self, frame_id, points):
+    @staticmethod
+    def prepare_points(points):
         """
-        Keep only scans whose source frame belongs to this split.
+        Preserve all radar scans.
 
-        Example:
-            Current frame 00545, point time=-1
-            Source frame = 00544
-
-        If 00544 belongs to another split, remove those points.
+        No scan-to-frame ownership inference is performed because
+        the required synchronization mapping is not available.
         """
-
-        if not self.leakage_safe:
-            return points, {
-                "original": len(points),
-                "retained": len(points),
-                "removed": 0,
-            }
-
-        current_id = int(frame_id)
-
-        offsets = np.rint(points[:, 6]).astype(np.int64)
-
-        keep = np.zeros(len(points), dtype=bool)
-
-        for offset in np.unique(offsets):
-
-            source_id = current_id + int(offset)
-            source_name = f"{source_id:05d}"
-
-            if source_name in self.allowed_source_ids:
-                keep |= offsets == offset
-
-        filtered = points[keep]
-
-        return filtered, {
+        return points, {
             "original": len(points),
-            "retained": len(filtered),
-            "removed": len(points) - len(filtered),
+            "retained": len(points),
+            "removed": 0,
+            "filter_applied": False,
+            "provenance_verified": False,
         }
 
     def load_annotations(self, frame_id):
@@ -140,7 +124,6 @@ class VoDTemporalDataset(Dataset):
 
         for line in path.read_text().splitlines():
             fields = line.split()
-
             if fields:
                 annotations.append(fields)
 
@@ -154,6 +137,7 @@ class VoDTemporalDataset(Dataset):
 
         result = {}
 
+        # VoD pose files contain JSON objects on separate lines.
         for line in path.read_text().splitlines():
             if line.strip():
                 result.update(json.loads(line))
@@ -167,15 +151,10 @@ class VoDTemporalDataset(Dataset):
         return matrices
 
     def __getitem__(self, index):
-
         frame_id = self.frame_ids[index]
 
         raw = self.load_raw_points(frame_id)
-
-        points, filter_stats = self.filter_temporal_leakage(
-            frame_id,
-            raw,
-        )
+        points, filter_stats = self.prepare_points(raw)
 
         annotations = self.load_annotations(frame_id)
         poses = self.load_pose(frame_id)
@@ -186,4 +165,5 @@ class VoDTemporalDataset(Dataset):
             "annotations": annotations,
             "poses": poses,
             "filter_stats": filter_stats,
+            "temporal_provenance_verified": False,
         }

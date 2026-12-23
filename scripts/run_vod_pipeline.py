@@ -1,3 +1,10 @@
+import sys
+from pathlib import Path
+
+ROOT_DIR = Path(__file__).resolve().parent.parent
+if str(ROOT_DIR) not in sys.path:
+    sys.path.insert(0, str(ROOT_DIR))
+
 from pathlib import Path
 from collections import Counter
 import csv
@@ -15,7 +22,7 @@ from src.geometry.vod_pipeline import (
     extract_persistent_lines,
 )
 
-BASE = Path.home() / "Downloads/view_of_delft_PUBLIC(4)"
+BASE = Path.home() / "Downloads/view_of_delft_PUBLIC"
 ROOT = BASE / "radar_5frames"
 OUT = Path("outputs/vod")
 OUT.mkdir(parents=True, exist_ok=True)
@@ -48,7 +55,6 @@ for split in ("train", "val"):
     ds = VoDTemporalDataset(
         ROOT,
         split=split,
-        leakage_safe=True,
     )
 
     start = time.time()
@@ -174,10 +180,12 @@ for split in ("train", "val"):
 
     overall[split] = {
         "frames_in_split": len(ds),
+        "temporal_scan_provenance_verified": False,
+        "temporal_split_filter_applied": False,
         "frames_processed": frames,
         "radar_points_before_filter": radar_points,
         "radar_points_after_filter": retained_points,
-        "cross_split_points_removed": removed_points,
+        "temporal_points_removed_by_filter": removed_points,
         "missing_calibration_files": missing_calibration,
         "annotation_objects": annotation_count,
         "objects_with_radar_support": supported_objects,

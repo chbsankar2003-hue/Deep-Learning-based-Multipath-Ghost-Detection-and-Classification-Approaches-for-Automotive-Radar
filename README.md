@@ -35,7 +35,7 @@ The project follows the assigned workflow:
 
 ## Important data policy
 
-Do not commit datasets, raw/processed point clouds, labels supplied with the dataset, credentials, or large model checkpoints to this repository. The dataset is stored separately on the university lab PC. Follow the supervisor's instructions and obtain/confirm the required dataset permission before using or redistributing it.
+Do not commit datasets, raw/processed point clouds, labels supplied with the dataset, credentials, or large model checkpoints to this repository. The dataset is stored locally outside this repository on the development laptop. Do not commit or redistribute dataset files. Follow the supervisor's instructions and confirm the required dataset permissions before research use or redistribution.
 
 ## Environment
 
@@ -50,7 +50,8 @@ Record the exact Python, PyTorch, CUDA runtime, NVIDIA driver, spconv, OpenPCDet
 - [x] Spatial baseline and physics-aware model comparison.
 - [x] Validation-only operating threshold selection.
 - [x] Locked three-seed test evaluation.
-- [x] VoD temporal radar loader and split-leakage audit.
+- [x] VoD temporal radar loader and radar/object/reflector preparation.
+- [ ] Verify temporal scan-to-frame provenance and cross-split leakage handling.
 - [x] VoD calibration, object association and reflector-candidate pipeline.
 - [x] Final experimental metrics and repository updates.
 - [ ] Complete IEEE-format project report.
@@ -100,9 +101,16 @@ These result files are small and can be version-controlled. Datasets, checkpoint
 
 ### View-of-DelFT (VoD) integration
 
-The VoD work includes a temporal radar data loader, split-leakage filtering, calibration-based radar-to-camera transformation, association of radar points with annotated 3D objects, and heuristic static-reflector/line-candidate extraction.
+The VoD work includes a seven-feature temporal radar loader, calibration-based radar-to-camera transformation, association of radar points with annotated 3D objects, and heuristic static-reflector/line-candidate extraction. The current loader preserves the supplied temporal radar points without claiming verified cross-split filtering.
 
-**Important limitation:** the VoD annotations used here are ordinary 3D object annotations, not verified multipath-ghost labels. Therefore, the VoD integration is reported as a temporal data and geometry pipeline, not as a supervised ghost-detection benchmark. Extracted reflector lines are heuristic candidates and are not claimed to be verified physical walls.
+**Important VoD limitations:**
+
+- The available `label_3` files contain ordinary 3D object annotations, not verified multipath-ghost labels. This work is therefore a data and geometry preparation pipeline, not a supervised VoD ghost-detection benchmark.
+- The radar `time` feature identifies relative radar-scan offsets. The available extracted files do not establish a verified mapping from those scans to synchronized dataset frame IDs. The loader therefore preserves all temporal points and does not claim cross-split leakage filtering.
+- The official VoD accumulation transforms earlier radar scans into the coordinate system of the latest scan. The accumulated XYZ coordinates must not be transformed a second time using ego poses.
+- Extracted reflector lines are heuristic candidates, not verified physical walls or manager-validated reflector annotations.
+- The current local integration uses radar data. LiDAR and camera modalities have not been integrated into the project pipeline.
+- Supervised VoD ghost training and evaluation remain pending the manager-provided multipath annotations and their annotation repository.
 
 ### Reproducibility and interpretation
 
