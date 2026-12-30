@@ -4,7 +4,7 @@ import numpy as np
 from scipy.spatial import cKDTree
 from collections import defaultdict
 
-BASE = Path.home() / "Downloads/view_of_delft_PUBLIC"
+BASE = Path.home() / "Datasets/View-of-Delft/view_of_delft_PUBLIC(4)"
 ROOT = BASE / "radar_5frames"
 SINGLE = BASE / "radar"
 

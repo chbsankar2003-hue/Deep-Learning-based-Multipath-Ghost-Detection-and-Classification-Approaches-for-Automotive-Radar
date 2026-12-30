@@ -93,8 +93,8 @@
       "-3": 1446,
       "-4": 1495
     },
-    "processing_seconds": 159.4567632675171,
-    "frames_per_second": 25.618229771456516,
+    "processing_seconds": 259.159893989563,
+    "frames_per_second": 15.762469790809966,
     "frame_errors": [],
     "total_frame_errors": 0
   },
@@ -177,8 +177,8 @@
       "-3": 158,
       "-4": 187
     },
-    "processing_seconds": 43.54983639717102,
-    "frames_per_second": 24.202157509562248,
+    "processing_seconds": 72.49031686782837,
+    "frames_per_second": 14.539872986370838,
     "frame_errors": [],
     "total_frame_errors": 0
   }

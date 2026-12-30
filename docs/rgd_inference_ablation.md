@@ -22,12 +22,15 @@ This experiment evaluates inference-time diagnostic ablations using the trained 
 | no_physics | 0.6656 | 0.6655 | 0.6834 |
 | no_spatial | 0.5334 | 0.5263 | 0.5369 |
 
-## Interpretation
+## Interpretation (corrected)
 
-- Removing spatial edges substantially reduces ghost F1 and average precision. Spatial graph context is therefore important for this trained model.
-- Removing reflection edges produces a smaller reduction in the measured metrics. This is an inference-time result and does not establish the full contribution of reflection modelling during training.
-- The `no_physics` inference ablation sets the physics-consistency input to zero without retraining the model. A separate physics audit found that the consistency values and learned physics biases vary across reflection edges, and that zeroing the input changes some Stage 2 logits. However, the changes did not alter the reported test AP or F1 values for these three seeds. Therefore, this experiment shows no measurable change in the reported metrics under this inference-time intervention; it does not show that the physics component is inactive or unimportant. A separately retrained no-physics model would be needed for a stronger causal comparison.
-- These results are diagnostic inference-time ablations. A causal comparison of component contributions would require separately retrained ablation models.
+- **`no_spatial` is not evidence for spatial context.** The model has no self-loops, so without spatial edges every object gets
+  an all-zero embedding and the same score. The row equals an "always ghost" predictor: with ghost share p, F1 = 2p/(1+p) and
+  AP = p. Seed 42: p = 4890/13445 = 0.3637 gives F1 0.5334, AP 0.3637, macro F1 0.2667.
+- **`no_physics` cannot show an effect for most objects.** With one incoming reflection edge the attention weight is always 1,
+  and for isolated objects the second EdgeConv erases the attention output.
+- **`no_reflection`** lowers F1 by 0.007 and AP by 0.013, but it is limited by the same defect.
+- Use the separately retrained variants of `scripts/improve_rgd_stage2.py` for conclusions about components.
 
 ## Reproducibility
 

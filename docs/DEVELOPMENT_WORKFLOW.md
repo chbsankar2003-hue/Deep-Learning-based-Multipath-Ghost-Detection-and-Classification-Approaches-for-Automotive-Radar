@@ -6,7 +6,7 @@ The current development machine is the personal Ubuntu laptop.
 
 - Project repository: local Git working copy.
 - Python environment: project `.venv`.
-- VoD public dataset: `~/Downloads/view_of_delft_PUBLIC`.
+- VoD public dataset: `~/Datasets/View-of-Delft/view_of_delft_PUBLIC(4)`.
 - Radar Ghost Dataset: stored separately from the Git repository.
 - Training outputs, checkpoints and generated datasets: local-only.
 
@@ -49,3 +49,16 @@ Run the VoD data and geometry preparation pipeline (train and validation splits 
 ```bash
 PYTHONPATH=. python scripts/run_vod_pipeline.py
 ```
+
+## Current View-of-DelFT dataset location
+
+The public View-of-DelFT dataset is stored outside the repository:
+
+`~/Datasets/View-of-Delft/view_of_delft_PUBLIC(4)/`
+
+The temporal radar data root is:
+
+`~/Datasets/View-of-Delft/view_of_delft_PUBLIC(4)/radar_5frames/`
+
+Do not commit the dataset to Git. Supervised VoD multipath-ghost training
+requires the manager-provided verified multipath annotations.

@@ -22,9 +22,9 @@ from src.geometry.vod_pipeline import (
     extract_persistent_lines,
 )
 
-BASE = Path.home() / "Downloads/view_of_delft_PUBLIC"
+BASE = Path.home() / "Datasets/View-of-Delft/view_of_delft_PUBLIC(4)"
 ROOT = BASE / "radar_5frames"
-OUT = Path("outputs/vod")
+OUT = Path("outputs/vod/current_scan_only")
 OUT.mkdir(parents=True, exist_ok=True)
 
 
@@ -55,6 +55,7 @@ for split in ("train", "val"):
     ds = VoDTemporalDataset(
         ROOT,
         split=split,
+        leakage_safe=True,
     )
 
     start = time.time()
@@ -182,6 +183,9 @@ for split in ("train", "val"):
         "frames_in_split": len(ds),
         "temporal_scan_provenance_verified": False,
         "temporal_split_filter_applied": False,
+        "leakage_protection_mode": "current_scan_only_no_history",
+        "cross_split_history_leakage_prevented_conservatively": True,
+        "temporal_history_used": False,
         "frames_processed": frames,
         "radar_points_before_filter": radar_points,
         "radar_points_after_filter": retained_points,
