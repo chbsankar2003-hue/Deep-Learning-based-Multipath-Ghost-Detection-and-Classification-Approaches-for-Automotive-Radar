@@ -1,0 +1,35 @@
+{
+  "preprocessing_and_reflectors": {
+    "mean_ms": 153.147,
+    "median_ms": 163.576,
+    "p95_ms": 250.966
+  },
+  "stage1": {
+    "mean_ms": 6.144,
+    "median_ms": 6.177,
+    "p95_ms": 9.288
+  },
+  "object_graph": {
+    "mean_ms": 2.021,
+    "median_ms": 1.755,
+    "p95_ms": 3.589
+  },
+  "stage2": {
+    "mean_ms": 0.922,
+    "median_ms": 0.911,
+    "p95_ms": 1.488
+  },
+  "total": {
+    "mean_ms": 162.235,
+    "median_ms": 173.346,
+    "p95_ms": 264.64
+  },
+  "frames": 209,
+  "device": "cpu",
+  "threads": 4,
+  "machine": "x86_64",
+  "torch": "2.16.0+cu132",
+  "parameters_stage1": 11010,
+  "parameters_stage2": 36962,
+  "parameters_total": 47972
+}
